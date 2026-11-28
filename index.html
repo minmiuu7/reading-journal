@@ -2563,6 +2563,13 @@ function renameCategory(oldName,newName){
     || db.books.some(function(b){ return b.category===newName; });
   if(taken){ toast('‘'+newName+'’ 카테고리는 이미 있어요.'); return false; }
   var now=Date.now();
+  /* 기본 카테고리는 정해 둔 순서가 없어도 지금 보이던 자리를 지키도록 순서를 먼저 굳혀 둔다 */
+  if(DEFAULT_CATS.indexOf(oldName)>-1 && categoryOrder().indexOf(oldName)<0){
+    var curOrder=categoryListForSettings();
+    var ord=categoryOrder();
+    ord.length=0;
+    curOrder.forEach(function(c){ ord.push(c); });
+  }
   /* 1) 숨김 목록에서 예전 이름을 뺀다(이름이 바뀌었으니 예전 이름은 남기지 않음) */
   var hc=hiddenCategories(), hi=hc.indexOf(oldName);
   if(hi>-1){ hc.splice(hi,1); db.settings.hiddenCatsUpdatedAt=now; }
