@@ -4701,6 +4701,11 @@ function edNodeString(root){
       out+=s;
     }
   }
+  /* 사파리가 블록 없이 편집칸 자체에 정렬을 걸어 두는 경우도 저장에 남긴다 */
+  var rootAlign=edAlignOfEl(root);
+  if(rootAlign && out.replace(/[\s\u00a0]/g,'')){
+    out='<div style="text-align:'+rootAlign+'">'+out.replace(/^\n+/,'').replace(/\n+$/,'')+'</div>';
+  }
   return out;
 }
 function edSerialize(el){
