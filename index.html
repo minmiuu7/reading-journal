@@ -5857,7 +5857,7 @@ function initRichEditors(){
     if(tsb.timer) return;                  /* 이미 예약된 확인이 있으면 그대로 둔다 */
     var ae=document.activeElement;
     var inEd=!!(ae && ae.classList && ae.classList.contains('re-box'));
-    if(!inEd && !tsb.open && !kbMode.off && (Date.now()-richTouchAt>15000)) return;
+    if(!inEd && !tsb.open && !kbMode.off && (Date.now()-richTouchAt>30000)) return;
     tsbSchedule(0);
   },350);
   document.addEventListener('beforeinput',function(e){
