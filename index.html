@@ -50,6 +50,8 @@
   /* 날짜 배지 — 시작(그린) / 완독(스카이) */
   --pill-start-bg:#EEF3DA; --pill-start-line:#C8D88A; --pill-start-ink:#3F5220;
   --pill-done-bg:#E7F1FA; --pill-done-line:#C3DCF1; --pill-done-ink:#2E5C81;
+  /* 서재 카드 날짜 배지 — 이어서 기록(주조색)과 구분되는 보조 포인트 색 */
+  --date-bg:#E1EDF9; --date-line:#B7D2EE; --date-ink:#23517A;
   --peach:#F8EADD;
   --peach-line:#E7CDB6;
   --peach-edge:#EDD9C4;
@@ -118,6 +120,7 @@
   --accent2:#B3AA99; --on-accent2:#2E2A22; --accent2-text:#7E7462; --accent2-soft:#D9D1C3; --accent2-wash:#F4EFE5;
   --pill-start-bg:#E5F1EF; --pill-start-line:#AFD0CA; --pill-start-ink:#2F5A54;
   --pill-done-bg:#E8F0F7; --pill-done-line:#C6D9EC; --pill-done-ink:#2F5678;
+  --date-bg:#FBEBE0; --date-line:#EFCDBA; --date-ink:#8A4A2C;
   --peach:#FFEFCA; --peach-line:#B3AA99; --peach-edge:#E6D9BE; --peach-ink:#5A4C33;
   --review-bg:#E5F1EF; --review-edge:#C6DEDA; --review-ink:#2F5A54;
   --rose:#F7EBDC; --gray-card:#F3ECDD;
@@ -147,6 +150,7 @@
   --accent2:#7BB0E0; --on-accent2:#17334B; --accent2-text:#3C74A8; --accent2-soft:#BAD9F2; --accent2-wash:#E9F3FC;
   --pill-start-bg:#EDF6EA; --pill-start-line:#C3DBBC; --pill-start-ink:#2B4A22;
   --pill-done-bg:#E9F3FC; --pill-done-line:#BAD9F2; --pill-done-ink:#2F6390;
+  --date-bg:#E4F0FC; --date-line:#B1D4F2; --date-ink:#25608F;
   --peach:#FDEBE7; --peach-line:#FD8B7A; --peach-edge:#F8CBC1; --peach-ink:#7C3A2E;
   --review-bg:#E9F3FC; --review-edge:#C3DCF3; --review-ink:#2F6390;
   --rose:#FDEEEA; --gray-card:#EFF4ED;
@@ -176,6 +180,7 @@
   --accent2:#9999CC; --on-accent2:#22224A; --accent2-text:#5B5B9B; --accent2-soft:#CBCBE7; --accent2-wash:#EFEFF8;
   --pill-start-bg:#FBF4D6; --pill-start-line:#E3D794; --pill-start-ink:#5E5410;
   --pill-done-bg:#EFEFF8; --pill-done-line:#CBCBE7; --pill-done-ink:#3E3E6B;
+  --date-bg:#EAEAF6; --date-line:#C1C1E2; --date-ink:#3B3B6D;
   --peach:#EFEFF8; --peach-line:#9999CC; --peach-edge:#D2D2E8; --peach-ink:#3E3E6B;
   --review-bg:#FBF4D6; --review-edge:#E3D794; --review-ink:#6E6412;
   --rose:#F5ECF6; --gray-card:#F4EDD5;
@@ -461,7 +466,7 @@ button.cal-title[aria-expanded="true"]{background:var(--olive-wash)}
 .card-last{margin:0 0 3px;font-size:10.5px;line-height:1.45;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0}
 .card-date{display:inline-flex;align-items:center;flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:-.01em;
-  color:var(--accent-text);background:var(--olive-wash);border:1px solid var(--olive-soft);border-radius:999px;
+  color:var(--date-ink,#23517A);background:var(--date-bg,#E1EDF9);border:1px solid var(--date-line,#B7D2EE);border-radius:999px;
   padding:1px 6px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
 .card-cta{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.02em;color:var(--accent-text);background:var(--olive-wash);border:1px solid var(--olive-soft);border-radius:999px;padding:3px 8px;line-height:1.35;white-space:nowrap;transition:background .15s,color .15s}
 .card-cta:hover{background:var(--olive-soft);color:var(--btn-olive-ink)}
@@ -1911,7 +1916,8 @@ function shortDate(iso){
   var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso||''));
   if(!m) return '';
   var y=Number(m[1]), mo=Number(m[2]), d=Number(m[3]);
-  if(y!==new Date().getFullYear()) return y+'. '+mo+'. '+d;
+  /* 다른 해는 연도 뒤 두 자리만 — 카드 폭 안에 들어가도록(2023 → 23. 4. 28) */
+  if(y!==new Date().getFullYear()) return String(y).slice(-2)+'. '+mo+'. '+d;
   return mo+'. '+d;
 }
 function relDate(ts){
