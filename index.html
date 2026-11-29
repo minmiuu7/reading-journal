@@ -961,24 +961,65 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .re-box:focus{border-color:var(--field-focus);box-shadow:0 0 0 3px var(--field-ring)}
 .re-box[data-empty="1"]::before{content:attr(data-ph);color:#B4AE9F;pointer-events:none;white-space:pre-wrap;display:block}
 .re-box mark{color:inherit}
-/* 선택한 글자 색 팝업 */
-.sel-pop{position:fixed;z-index:130;width:306px;max-width:calc(100vw - 16px);background:var(--paper);border:1px solid var(--line);
-  border-radius:14px;box-shadow:0 14px 34px rgba(50,42,26,.20),0 2px 6px rgba(50,42,26,.10);padding:10px 11px 11px;
-  -webkit-user-select:none;user-select:none}
-.sel-pop[hidden]{display:none}
-.sp-sec{margin-top:9px}
-.sp-sec:first-child{margin-top:0}
-.sp-lab{display:block;font-size:10px;font-weight:800;color:#A29C8E;letter-spacing:.02em;margin:0 0 6px}
-.sp-row{display:flex;flex-wrap:wrap;gap:6px}
-.sp-sw{width:25px;height:25px;border-radius:8px;border:1px solid rgba(0,0,0,.12);position:relative;padding:0;line-height:1;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);cursor:pointer}
-.sp-sw.none{background:var(--paper)}
-.sp-sw.none::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.5px;background:#C8C0AF;transform:rotate(-45deg)}
-.sp-sw.cur{box-shadow:0 0 0 2px var(--olive-soft),0 0 0 3px var(--paper)}
-.sp-a{background:var(--paper);display:grid;place-items:center;font-size:12.5px;font-weight:800}
-.sp-clear{width:100%;height:31px;margin-top:11px;border-radius:9px;border:1px solid var(--line);background:var(--panel);
-  color:var(--ink-2);font-family:inherit;font-size:11.5px;font-weight:800;letter-spacing:-.01em}
-.sp-clear:hover{background:var(--panel-hover)}
+/* ===== 텍스트 설정 바 (선택 영역 서식) — 화면 하단 도킹 ===== */
+.tsb{position:fixed;left:0;bottom:0;width:100%;z-index:130;display:flex;justify-content:center;
+  pointer-events:none;-webkit-user-select:none;user-select:none}
+.tsb[hidden]{display:none}
+.tsb-inner{width:100%;display:flex;flex-direction:column;gap:8px;pointer-events:auto;animation:tsbIn .16s ease}
+@keyframes tsbIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tsb-bar{display:flex;align-items:center;gap:0;height:50px;box-sizing:border-box;padding:5px;
+  background:var(--paper);border:1px solid var(--line);border-radius:999px;
+  box-shadow:0 12px 28px rgba(50,42,26,.17),0 2px 6px rgba(50,42,26,.08)}
+.tsb-scroll{display:flex;align-items:center;gap:0;flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;
+  scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.tsb-scroll::-webkit-scrollbar{display:none}
+.tsb-scroll.fade-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 20px),rgba(0,0,0,0));mask-image:linear-gradient(to right,#000 calc(100% - 20px),rgba(0,0,0,0))}
+.tsb-scroll.fade-l{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 20px);mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 20px)}
+.tsb-scroll.fade-l.fade-r{-webkit-mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 20px,#000 calc(100% - 20px),rgba(0,0,0,0));mask-image:linear-gradient(to right,rgba(0,0,0,0),#000 20px,#000 calc(100% - 20px),rgba(0,0,0,0))}
+.tsb-btn{flex:0 0 auto;width:38px;height:38px;border-radius:10px;border:0;background:transparent;color:var(--ink);
+  display:grid;place-items:center;font-family:inherit;font-size:15px;font-weight:700;line-height:1;padding:0;
+  transition:background .13s,box-shadow .13s,transform .07s,color .13s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tsb-btn:active{transform:scale(.9)}
+.tsb-btn.on{background:var(--olive-wash);box-shadow:inset 0 0 0 1.5px var(--olive);color:var(--accent-text)}
+.tsb-btn .mk-b,.tsb-btn .mk-u,.tsb-btn .mk-s{font-size:15px;line-height:1;font-weight:800}
+.tsb-btn .mk-u{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.6px}
+.tsb-btn .mk-s{text-decoration:line-through;text-decoration-thickness:1.6px}
+.tsb-btn .mk-i{font-size:16px;line-height:1;font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700}
+.tsb-btn .tx{font-size:12.5px;font-weight:800;letter-spacing:-.04em}
+.tsb-btn.tsb-color{width:38px;margin-right:1px}
+.tsb-btn.tsb-color .ga{font-size:16px;font-weight:800;line-height:1;border-radius:6px;padding:1px 3px;transition:background .13s}
+.tsb-btn.tsb-color.open{background:var(--olive-wash);box-shadow:inset 0 0 0 1.5px var(--olive)}
+.tsb-sep{flex:0 0 auto;width:1px;height:21px;background:var(--line);margin:0 3px}
+.tsb-close{flex:0 0 auto;width:38px;height:38px;margin-left:3px;border-radius:50%;border:1px solid var(--line);
+  background:var(--panel);color:var(--ink-2);display:grid;place-items:center;cursor:pointer;
+  transition:background .13s,transform .07s;-webkit-tap-highlight-color:transparent}
+.tsb-close:active{transform:scale(.9);background:var(--panel-hover)}
+.tsb-panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 12px 13px;
+  box-shadow:0 14px 32px rgba(50,42,26,.17),0 2px 6px rgba(50,42,26,.07);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.tsb-panel[hidden]{display:none}
+.tsb-sec{margin-top:11px}
+.tsb-sec:first-child{margin-top:0}
+.tsb-lab{display:block;font-size:10.5px;font-weight:800;color:#A29C8E;letter-spacing:.02em;margin:0 0 7px}
+.tsb-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tsb-card{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 9px;border-radius:10px;
+  border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:11.5px;font-weight:700;
+  color:var(--ink-2);letter-spacing:-.02em;text-align:left;cursor:pointer;
+  transition:border-color .13s,box-shadow .13s,background .13s,transform .07s;-webkit-tap-highlight-color:transparent}
+.tsb-card:active{transform:scale(.97)}
+.tsb-card .cg{flex:0 0 auto;width:14px;text-align:center;font-size:13px;font-weight:800;line-height:1}
+.tsb-card .cw{flex:0 0 auto;width:15px;height:15px;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tsb-card .cw.none{background:var(--paper);position:relative;box-shadow:inset 0 0 0 1px var(--line)}
+.tsb-card .cw.none::after{content:"";position:absolute;left:2px;right:2px;top:50%;height:1.4px;background:#C8C0AF;transform:rotate(-45deg)}
+.tsb-card .cl{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tsb-card .ck{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--accent-text);opacity:0;transition:opacity .12s}
+.tsb-card.on{border-color:var(--olive);background:var(--olive-wash);box-shadow:0 0 0 2px var(--olive-wash);color:var(--accent-text)}
+.tsb-card.on .ck{opacity:1}
+.tsb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.tsb-chip{width:30px;height:30px;border-radius:9px;border:1px solid rgba(0,0,0,.12);padding:0;font-family:inherit;
+  font-size:12.5px;font-weight:800;line-height:1;display:grid;place-items:center;cursor:pointer;
+  transition:box-shadow .13s,transform .07s;-webkit-tap-highlight-color:transparent}
+.tsb-chip:active{transform:scale(.92)}
+.tsb-chip.on{box-shadow:0 0 0 2px var(--olive),0 0 0 4px var(--paper)}
 
 /* ============ 색상 선택 시트 ============ */
 .color-wrap{z-index:95}
@@ -1723,21 +1764,43 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
   </section>
 </div>
 
-<!-- ===== 선택 영역 색상 팝업 (형광펜 · 글자색) ===== -->
-<div class="sel-pop" id="selPop" hidden role="dialog" aria-label="선택한 글자 색">
-  <div class="sp-sec" id="spRecentSec" hidden>
-    <span class="sp-lab">최근 사용</span>
-    <div class="sp-row" id="spRecent"></div>
+<!-- ===== 텍스트 설정 바 (선택 영역 서식: 색상·굵게·밑줄·기울임·취소선·정렬·서식 지우기) ===== -->
+<div class="tsb" id="tsbDock" hidden>
+  <div class="tsb-inner">
+    <div class="tsb-bar" id="tsbBar" role="toolbar" aria-label="텍스트 설정 바">
+      <button type="button" class="tsb-btn tsb-color" data-act="color" aria-label="텍스트 색상·배경 색상" aria-pressed="false" title="텍스트 색상 · 배경 색상"><span class="ga">가</span></button>
+      <div class="tsb-scroll" id="tsbScroll">
+        <span class="tsb-sep" aria-hidden="true"></span>
+        <button type="button" class="tsb-btn" data-act="bold" aria-label="굵게" aria-pressed="false" title="굵게"><span class="mk-b">B</span></button>
+        <button type="button" class="tsb-btn" data-act="underline" aria-label="밑줄" aria-pressed="false" title="밑줄"><span class="mk-u">U</span></button>
+        <button type="button" class="tsb-btn" data-act="italic" aria-label="기울임" aria-pressed="false" title="기울임"><span class="mk-i">I</span></button>
+        <button type="button" class="tsb-btn" data-act="strike" aria-label="가운데 선(취소선)" aria-pressed="false" title="취소선"><span class="mk-s">S</span></button>
+        <span class="tsb-sep" aria-hidden="true"></span>
+        <button type="button" class="tsb-btn" data-act="align-left" aria-label="왼쪽 정렬" aria-pressed="false" title="왼쪽 정렬"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M2 8h8M2 12h11M2 16h6"/></svg></button>
+        <button type="button" class="tsb-btn" data-act="align-center" aria-label="가운데 정렬" aria-pressed="false" title="가운데 정렬"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M5 8h8M3.5 12h11M6 16h6"/></svg></button>
+        <button type="button" class="tsb-btn" data-act="align-right" aria-label="오른쪽 정렬" aria-pressed="false" title="오른쪽 정렬"><svg viewBox="0 0 18 18" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M2 4h14M8 8h8M5 12h11M10 16h6"/></svg></button>
+        <span class="tsb-sep" aria-hidden="true"></span>
+        <button type="button" class="tsb-btn" data-act="clear" aria-label="서식 지우기" aria-pressed="false" title="서식 지우기"><span class="tx">Tx</span></button>
+      </div>
+      <button type="button" class="tsb-close" data-act="close" aria-label="텍스트 설정 바 닫기" title="닫기">
+        <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15"/></svg>
+      </button>
+    </div>
+    <div class="tsb-panel" id="tsbPanel" role="group" aria-label="텍스트 설정 바 색상" hidden>
+      <div class="tsb-sec" id="tsbRecentSec" hidden>
+        <span class="tsb-lab">최근 사용</span>
+        <div class="tsb-chips" id="tsbRecent"></div>
+      </div>
+      <div class="tsb-sec">
+        <span class="tsb-lab">텍스트 색상</span>
+        <div class="tsb-grid" id="tsbFg"></div>
+      </div>
+      <div class="tsb-sec">
+        <span class="tsb-lab">배경 색상</span>
+        <div class="tsb-grid" id="tsbBg"></div>
+      </div>
+    </div>
   </div>
-  <div class="sp-sec">
-    <span class="sp-lab">배경 색상</span>
-    <div class="sp-row" id="spBg"></div>
-  </div>
-  <div class="sp-sec">
-    <span class="sp-lab">텍스트 색상</span>
-    <div class="sp-row" id="spFg"></div>
-  </div>
-  <button type="button" class="sp-clear" id="spClear">서식 지우기</button>
 </div>
 
 <div class="modal-wrap" id="notesModal" hidden>
@@ -4418,6 +4481,15 @@ try{
   }
 }catch(e){}
 function saveRichRecent(){ try{ localStorage.setItem(RICH_KEY,JSON.stringify(richRecent)); }catch(e){} }
+function pushRecent(act,val){
+  if(!val) return;
+  var arr=act==='bg'?richRecent.bg:richRecent.fg;
+  var i=arr.indexOf(val);
+  if(i>-1) arr.splice(i,1);
+  arr.unshift(val);
+  if(arr.length>5) arr.length=5;
+  saveRichRecent();
+}
 
 function cssHex(v){
   v=String(v||'').trim().toLowerCase();
@@ -4431,6 +4503,17 @@ function cssHex(v){
   }
   return '';
 }
+/* 계산된 색 문자열(rgb/rgba)까지 안전하게 → 투명은 빈 값 */
+function cssCol(v){
+  var s=String(v||'').trim().toLowerCase();
+  if(!s || s==='transparent' || s==='none' || s==='initial' || s==='inherit') return '';
+  var m=s.match(/^rgba?\(([^)]+)\)$/);
+  if(m){
+    var p=m[1].split(',').map(function(x){ return parseFloat(x)||0; });
+    if(p.length>=4 && !(p[3]>0.02)) return '';
+  }
+  return cssHex(s);
+}
 /* style 문자열에서 background-color·color만 뽑아 정규화 */
 function richStyle(attr){
   var s=String(attr||''), out=[], bg, fg;
@@ -4442,79 +4525,181 @@ function richStyle(attr){
   if(fg) out.push('color:'+fg);
   return out.join(';');
 }
-/* 저장 문자열 → 토큰 (허용 태그만 인식, 나머지는 글자) */
+/* 저장 문자열 → 토큰 (허용 태그만 인식, 나머지는 글자)
+   허용: b·strong·i·em·u·s·del·span(색)·mark·br, div/p 등의 text-align */
+var RICH_TAGS={b:'b',strong:'b',i:'i',em:'i',u:'u',s:'s',del:'s',strike:'s'};
+var RICH_BLOCKS={div:1,p:1,li:1,blockquote:1,pre:1,h1:1,h2:1,h3:1,h4:1,h5:1,h6:1};
+function richAlignAttr(attr){
+  var s=String(attr||''), m=s.match(/text-align\s*:\s*([a-zA-Z-]+)/), v=m?m[1].toLowerCase():'';
+  if(!v){ var a=s.match(/\balign\s*=\s*["']?([a-zA-Z-]+)/); v=a?a[1].toLowerCase():''; }
+  if(v==='center') return 'center';
+  if(v==='right'||v==='end') return 'right';
+  return '';
+}
 function richParse(str){
-  var s=String(str==null?'':str), re=/<(\/?)(span|mark|br)\b([^>]*)>/gi, out=[], last=0, m;
+  var s=String(str==null?'':str), re=/<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:[^>"']|"[^"]*"|'[^']*')*)>/g;
+  var out=[], last=0, m;
   while((m=re.exec(s))){
     if(m.index>last) out.push({t:'text',v:s.slice(last,m.index)});
     last=re.lastIndex;
-    var tag=m[2].toLowerCase(), close=m[1]==='/';
+    var tag=m[2].toLowerCase(), close=m[1]==='/', attr=m[3]||'';
     if(tag==='br'){ out.push({t:'br'}); continue; }
-    if(tag==='mark'){ out.push({t:close?'close':'open',tag:'mark'}); continue; }
-    if(close){ out.push({t:'close',tag:'span'}); continue; }
-    var st=richStyle(m[3]||'');
-    if(!st) continue;                 /* 서식 없는 span은 태그만 버리고 글자는 남긴다 */
-    out.push({t:'open',tag:'span',style:st});
+    if(RICH_TAGS[tag]){
+      var key=RICH_TAGS[tag];
+      out.push({t:close?'close':'open',key:key,open:'<'+key+'>',close:'</'+key+'>'});
+      continue;
+    }
+    if(tag==='span'||tag==='mark'||tag==='font'){
+      if(close){ out.push({t:'close',key:'span'}); continue; }
+      var st='';
+      if(tag==='mark') st='background-color:'+MARK_BG;
+      else if(tag==='font'){
+        var fc=cssCol((attr.match(/color\s*=\s*["']?([^"'\s>]+)/)||[])[1]||'');
+        st=richStyle(attr)||(fc?'color:'+fc:'');
+      }else st=richStyle(attr);
+      if(!st) out.push({t:'open',key:'span',open:'',close:''});
+      else out.push({t:'open',key:'span',open:'<span style="'+st+'">',close:'</span>'});
+      continue;
+    }
+    if(RICH_BLOCKS[tag]){
+      if(close){ out.push({t:'close',key:'block'}); continue; }
+      var al=richAlignAttr(attr);
+      if(al) out.push({t:'open',key:'block',open:'<div style="text-align:'+al+'">',close:'</div>'});
+      else out.push({t:'open',key:'block',open:'',close:''});
+      continue;
+    }
+    /* 그 밖의 태그는 버리고 안의 글자는 남긴다 */
   }
   if(last<s.length) out.push({t:'text',v:s.slice(last)});
   return out;
 }
 /* 화면에 그릴 HTML — 허용 태그는 정규화해 남기고 글자는 escape */
 function richClean(str){
-  var toks=richParse(str), out='', stack=[], i, k, top;
+  var toks=richParse(str), out='', stack=[], i, k, j;
+  function closeFrom(idx){ for(var n=stack.length-1;n>=idx;n--) out+=stack[n].close; stack.length=idx; }
   for(i=0;i<toks.length;i++){
     k=toks[i];
     if(k.t==='text'){ out+=esc(k.v); continue; }
     if(k.t==='br'){ out+='<br>'; continue; }
-    if(k.t==='open'){
-      if(k.tag==='mark'){ stack.push('mark'); out+='<mark>'; }
-      else { stack.push('span'); out+='<span style="'+k.style+'">'; }
-    }else if(k.t==='close'){
-      top=stack[stack.length-1];
-      if(top===k.tag){ stack.pop(); out+=k.tag==='mark'?'</mark>':'</span>'; }
+    if(k.t==='open'){ stack.push({key:k.key,close:k.close}); out+=k.open; continue; }
+    if(k.t==='close'){
+      for(j=stack.length-1;j>=0;j--){ if(stack[j].key===k.key) break; }
+      if(j<0) continue;
+      closeFrom(j+1);
+      out+=stack[j].close;
+      stack.length=j;
     }
   }
-  while(stack.length){ top=stack.pop(); out+=top==='mark'?'</mark>':'</span>'; }
+  closeFrom(0);
   return out;
 }
-/* 순수 글자만 필요한 곳(미리보기·검색·모아보기) */
+/* 순수 글자만 필요한 곳(미리보기·검색·모아보기) — 블록 경계는 줄바꿈 하나로 */
 function stripHtml(str){
-  var t=String(str==null?'':str);
-  t=t.replace(/<br\s*\/?>/gi,'\n').replace(/<[^>]*>/g,'');
-  t=t.replace(/\u00a0/g,' ');
-  return t;
+  var toks=richParse(str), out='', i, k;
+  for(i=0;i<toks.length;i++){
+    k=toks[i];
+    if(k.t==='text'){ out+=k.v; continue; }
+    if(k.t==='br'){ out+='\n'; continue; }
+    if(k.key==='block'){
+      if(k.t==='open' && k.open && out && !/\n$/.test(out)) out+='\n';
+      else if(k.t==='close' && k.close && out && !/\n$/.test(out)) out+='\n';
+    }
+  }
+  return out.replace(/\u00a0/g,' ');
 }
-function hasRichMarkup(str){ return /<\/?(span|mark|br)\b/i.test(String(str||'')); }
+function hasRichMarkup(str){ return /<\/?(span|mark|br|b|strong|i|em|u|s|del|div|p)\b/i.test(String(str||'')); }
 
 /* --- contenteditable 입출력 --- */
-function edStyleOf(el){
-  var tag=el.tagName.toLowerCase();
+function edMarksOfEl(el){
+  var tag=el.tagName.toLowerCase(), m={b:false,i:false,u:false,s:false,bg:'',fg:''}, cs=null;
+  var k=RICH_TAGS[tag];
+  if(k==='b') m.b=true; else if(k==='i') m.i=true; else if(k==='u') m.u=true; else if(k==='s') m.s=true;
+  try{ cs=window.getComputedStyle(el); }catch(e){ cs=null; }
+  if(cs && cs.fontWeight){
+    var w=cs.fontWeight, wv=/^\d+$/.test(w)?parseInt(w,10):(/bold/i.test(w)?700:400);
+    if(wv>=600) m.b=true;
+    if(/italic|oblique/i.test(cs.fontStyle||'')) m.i=true;
+    var td=String((cs.textDecorationLine||'')+' '+(cs.textDecoration||''));
+    if(/underline/.test(td)) m.u=true;
+    if(/line-through/.test(td)) m.s=true;
+    m.bg=cssCol(cs.backgroundColor);
+    m.fg=cssCol(cs.color);
+  }
+  /* 숨겨진 편집칸처럼 계산값이 비는 경우를 위해 style 속성도 함께 본다 */
   var st=richStyle(el.getAttribute('style')||'');
-  if(!st && tag==='mark') st='background-color:'+MARK_BG;
-  return st;
+  if(st) st.split(';').forEach(function(pair){
+    var i=pair.indexOf(':'); if(i<0) return;
+    var key=pair.slice(0,i), v=pair.slice(i+1);
+    if(key==='background-color' && !m.bg) m.bg=v;
+    else if(key==='color' && !m.fg) m.fg=v;
+  });
+  return m;
 }
-function edWrap(style,text){ return '<span style="'+style+'">'+text+'</span>'; }
-function edNodeString(n){
-  var out='', c, tag, inner, st;
-  for(c=n.firstChild;c;c=c.nextSibling){
+function edAlignOfEl(el){
+  var v='';
+  try{ v=String(window.getComputedStyle(el).textAlign||''); }catch(e){ v=''; }
+  if(v==='center') return 'center';
+  if(v==='right'||v==='-webkit-right'||v==='end') return 'right';
+  if(v==='left'||v==='start'||v==='-webkit-left') return '';
+  return richAlignAttr(el.getAttribute('style')||'');
+}
+var ED_BASE_MARKS={b:false,i:false,u:false,s:false,bg:'',fg:''};
+function edMarksDelta(m,base){
+  base=base||ED_BASE_MARKS;
+  var tags=[], st='';
+  if(m.b && !base.b) tags.push('b');
+  if(m.i && !base.i) tags.push('i');
+  if(m.u && !base.u) tags.push('u');
+  if(m.s && !base.s) tags.push('s');
+  if(m.bg && m.bg!==base.bg) st+=(st?';':'')+'background-color:'+m.bg;
+  if(m.fg && m.fg!==base.fg) st+=(st?';':'')+'color:'+m.fg;
+  return {tags:tags,style:st};
+}
+function edWrapHtml(html,d){
+  if(!html) return '';
+  var s=html;
+  if(d.style) s='<span style="'+d.style+'">'+s+'</span>';
+  for(var i=d.tags.length-1;i>=0;i--) s='<'+d.tags[i]+'>'+s+'</'+d.tags[i]+'>';
+  return s;
+}
+function edElInner(el,base){
+  var out='';
+  for(var c=el.firstChild;c;c=c.nextSibling){
     if(c.nodeType===3){ out+=c.nodeValue; continue; }
     if(c.nodeType!==1) continue;
-    tag=c.tagName.toLowerCase();
+    out+=edElString(c,base);
+  }
+  return out;
+}
+function edElString(el,base){
+  var tag=el.tagName.toLowerCase();
+  if(tag==='br') return '\n';
+  var m=edMarksOfEl(el);
+  var inner=edElInner(el,m);
+  if(!inner) return '';
+  var html=edWrapHtml(inner,edMarksDelta(m,base));
+  if(RICH_BLOCKS[tag]){
+    var al=edAlignOfEl(el);
+    if(al) return '<div style="text-align:'+al+'">'+html+'</div>';
+  }
+  return html;
+}
+function edNodeString(root){
+  if(!root) return '';
+  var base=edMarksOfEl(root), out='';
+  for(var c=root.firstChild;c;c=c.nextSibling){
+    if(c.nodeType===3){ out+=c.nodeValue; continue; }
+    if(c.nodeType!==1) continue;
+    var tag=c.tagName.toLowerCase();
     if(tag==='br'){ out+='\n'; continue; }
-    inner=edNodeString(c);
-    if(tag==='div'||tag==='p'||tag==='li'||tag==='blockquote'||tag==='pre'||/^h[1-6]$/.test(tag)){
-      if(out && !/\n$/.test(out) && inner!=='') out+='\n';
-      out+=inner;
-      if(inner!=='' && !/\n$/.test(out)) out+='\n';
-      continue;
+    var s=edElString(c,base);
+    if(RICH_BLOCKS[tag]){
+      if(out && !/\n$/.test(out)) out+='\n';
+      out+=s;
+      if(s) out+='\n';
+    }else{
+      out+=s;
     }
-    if(tag==='span'||tag==='mark'){
-      st=edStyleOf(c);
-      if(!st || inner===''){ out+=inner; continue; }
-      out+=inner.split('\n').map(function(p){ return p===''?'':edWrap(st,p); }).join('\n');
-      continue;
-    }
-    out+=inner;
   }
   return out;
 }
@@ -4602,18 +4787,57 @@ function richStyleOfNode(node,ed){
   }
   return {bg:bg,fg:fg};
 }
-function richItemsOf(range,bg0,fg0){
+/* --- 선택 영역 다시 그리기 (색·굵게·밑줄·취소선·기울임을 함께 보존) --- */
+function richMarksFromEl(el){
+  var tag=el.tagName.toLowerCase(), m={b:false,i:false,u:false,s:false};
+  var k=RICH_TAGS[tag];
+  if(k==='b') m.b=true; else if(k==='i') m.i=true; else if(k==='u') m.u=true; else if(k==='s') m.s=true;
+  var st=String((el.getAttribute&&el.getAttribute('style'))||'');
+  if(st){
+    var w=st.match(/font-weight\s*:\s*([^;]+)/i);
+    if(w && (parseInt(w[1],10)>=600 || /bold/i.test(w[1]))) m.b=true;
+    if(/font-style\s*:\s*(italic|oblique)/i.test(st)) m.i=true;
+    var td=st.match(/text-decoration(?:-line)?\s*:\s*([^;]+)/i);
+    if(td && /underline/i.test(td[1])) m.u=true;
+    if(td && /line-through/i.test(td[1])) m.s=true;
+  }
+  return m;
+}
+function richMarksOfNode(node,ed){
+  var m={b:false,i:false,u:false,s:false};
+  var el=node&&node.nodeType===1?node:(node?node.parentElement:null);
+  while(el && el!==ed){
+    var one=richMarksFromEl(el);
+    if(one.b) m.b=true;
+    if(one.i) m.i=true;
+    if(one.u) m.u=true;
+    if(one.s) m.s=true;
+    var cs=null;
+    try{ cs=window.getComputedStyle(el); }catch(e){ cs=null; }
+    if(cs){
+      var w=cs.fontWeight, wv=/^\d+$/.test(w)?parseInt(w,10):(/bold/i.test(String(w||''))?700:0);
+      if(wv>=600) m.b=true;
+      if(/italic|oblique/i.test(cs.fontStyle||'')) m.i=true;
+      var td=String((cs.textDecorationLine||'')+' '+(cs.textDecoration||''));
+      if(/underline/.test(td)) m.u=true;
+      if(/line-through/.test(td)) m.s=true;
+    }
+    el=el.parentElement;
+  }
+  return m;
+}
+function richItemsOf(range,bg0,fg0,m0){
   var frag=range.cloneContents(), items=[];
-  (function walk(n,bg,fg){
+  (function walk(n,bg,fg,marks){
     for(var c=n.firstChild;c;c=c.nextSibling){
       if(c.nodeType===3){
-        if(c.nodeValue!=='') items.push({t:'text',v:c.nodeValue,bg:bg,fg:fg});
+        if(c.nodeValue!=='') items.push({t:'text',v:c.nodeValue,bg:bg,fg:fg,b:marks.b,i:marks.i,u:marks.u,s:marks.s});
         continue;
       }
       if(c.nodeType!==1) continue;
       var tag=c.tagName.toLowerCase();
       if(tag==='br'){ items.push({t:'br'}); continue; }
-      var nb=bg, nf=fg;
+      var nb=bg, nf=fg, nm={b:marks.b,i:marks.i,u:marks.u,s:marks.s};
       if(c.getAttribute){
         var st=richStyle(c.getAttribute('style')||'');
         if(st){
@@ -4626,63 +4850,89 @@ function richItemsOf(range,bg0,fg0){
           });
         }
         if(tag==='mark' && !nb) nb=MARK_BG;
-        if(tag==='font' && c.getAttribute('color')) nf=cssHex(c.getAttribute('color'))||nf;
+        if(tag==='font' && c.getAttribute('color')) nf=cssCol(c.getAttribute('color'))||nf;
       }
-      if(tag==='div'||tag==='p'||tag==='li'||tag==='blockquote'||tag==='pre'||/^h[1-6]$/.test(tag)){
+      var om=richMarksFromEl(c);
+      if(om.b) nm.b=true;
+      if(om.i) nm.i=true;
+      if(om.u) nm.u=true;
+      if(om.s) nm.s=true;
+      if(RICH_BLOCKS[tag]){
         if(items.length && items[items.length-1].t!=='br') items.push({t:'br'});
-        walk(c,nb,nf);
+        walk(c,nb,nf,nm);
         if(items.length && items[items.length-1].t!=='br') items.push({t:'br'});
         continue;
       }
-      walk(c,nb,nf);
+      walk(c,nb,nf,nm);
     }
-  })(frag,bg0,fg0);
+  })(frag,bg0,fg0,m0||{b:false,i:false,u:false,s:false});
   while(items.length && items[items.length-1].t==='br') items.pop();
   return items;
+}
+function richNodeOfItem(it){
+  var node;
+  if(it.t==='br') return document.createElement('br');
+  if(it.bg||it.fg){
+    node=document.createElement('span');
+    node.setAttribute('style',(it.bg?'background-color:'+it.bg+';':'')+(it.fg?'color:'+it.fg:''));
+    node.appendChild(document.createTextNode(it.v));
+  }else{
+    node=document.createTextNode(it.v);
+  }
+  var tags=[];
+  if(it.b) tags.push('b');
+  if(it.i) tags.push('i');
+  if(it.u) tags.push('u');
+  if(it.s) tags.push('s');
+  for(var k=tags.length-1;k>=0;k--){
+    var wrap=document.createElement(tags[k]);
+    wrap.appendChild(node);
+    node=wrap;
+  }
+  return node;
 }
 function richApply(range,mut){
   if(!range || range.collapsed) return null;
   var ed=richEditorOf(range.startContainer);
   if(!ed || !ed.contains(range.endContainer)) return null;
   var base=richStyleOfNode(range.startContainer,ed);
-  var items=richItemsOf(range,base.bg,base.fg);
+  var items=richItemsOf(range,base.bg,base.fg,null);
   if(!items.length) return null;
   items.forEach(function(it){
     if(it.t!=='text') return;
-    var s={bg:it.bg,fg:it.fg};
-    mut(s);
-    it.bg=s.bg||''; it.fg=s.fg||'';
+    mut(it);
+    it.bg=it.bg||''; it.fg=it.fg||'';
     /* 줄바꿈·공백만 있는 조각은 서식으로 감싸지 않는다 */
-    if(!String(it.v).replace(/[\s\u00a0]/g,'').length){ it.bg=''; it.fg=''; }
+    if(!String(it.v).replace(/[\s\u00a0]/g,'').length){ it.bg=''; it.fg=''; it.b=false; it.i=false; it.u=false; it.s=false; }
   });
   var merged=[];
   items.forEach(function(it){
     var prev=merged[merged.length-1];
-    if(it.t==='text' && prev && prev.t==='text' && prev.bg===it.bg && prev.fg===it.fg){ prev.v+=it.v; return; }
-    merged.push({t:it.t,v:it.v,bg:it.bg,fg:it.fg});
+    if(it.t==='text' && prev && prev.t==='text' && prev.bg===it.bg && prev.fg===it.fg
+       && !!prev.b===!!it.b && !!prev.i===!!it.i && !!prev.u===!!it.u && !!prev.s===!!it.s){ prev.v+=it.v; return; }
+    merged.push({t:it.t,v:it.v,bg:it.bg,fg:it.fg,b:!!it.b,i:!!it.i,u:!!it.u,s:!!it.s});
   });
   items=merged;
   range.deleteContents();
   var frag=document.createDocumentFragment(), first=null, last=null;
   items.forEach(function(it){
-    var node;
-    if(it.t==='br'){ node=document.createElement('br'); }
-    else if(it.bg||it.fg){
-      node=document.createElement('span');
-      node.setAttribute('style',(it.bg?'background-color:'+it.bg+';':'')+(it.fg?'color:'+it.fg:''));
-      node.appendChild(document.createTextNode(it.v));
-    }else{
-      node=document.createTextNode(it.v);
-    }
+    var node=richNodeOfItem(it);
     frag.appendChild(node);
     if(!first) first=node;
     last=node;
   });
   var r2=range.cloneRange(); r2.collapse(true);
+  var tnodes=[];
+  collectTextNodes(frag,tnodes);
   r2.insertNode(frag);
   var nr=document.createRange();
   try{
-    nr.setStartBefore(first); nr.setEndAfter(last);
+    if(tnodes.length){
+      nr.setStart(tnodes[0],0);
+      nr.setEnd(tnodes[tnodes.length-1],tnodes[tnodes.length-1].nodeValue.length);
+    }else{
+      nr.setStartBefore(first); nr.setEndAfter(last);
+    }
     var sel=window.getSelection();
     sel.removeAllRanges(); sel.addRange(nr);
   }catch(e){}
@@ -4691,13 +4941,26 @@ function richApply(range,mut){
   return nr;
 }
 
-/* --- 팝업 --- */
-var richPop={range:null,timer:null,open:false,suppress:0,live:false};
-function selPopEl(){ return document.getElementById('selPop'); }
-function hideSelPop(){
-  var p=selPopEl();
-  if(p && !p.hidden) p.hidden=true;
-  richPop.open=false;
+/* ================= '텍스트 설정 바' (화면 하단 도킹) ================= */
+var tsb={range:null,ed:null,open:false,panel:false,timer:null,sup:0,hold:0};
+function tsbEl(){ return document.getElementById('tsbDock'); }
+function tsbBarEl(){ return document.getElementById('tsbBar'); }
+function tsbPanelEl(){ return document.getElementById('tsbPanel'); }
+function tsbVv(){
+  var vv=window.visualViewport;
+  var w=window.innerWidth, h=window.innerHeight;
+  if(!vv) return {w:w,h:h,left:0,top:0,bottom:0};
+  return {w:vv.width,h:vv.height,left:vv.offsetLeft,top:vv.offsetTop,bottom:Math.max(0,h-(vv.offsetTop+vv.height))};
+}
+/* 기존 호출 지점(상세 닫기·폼 전환·모드 전환)과의 호환 */
+function hideSelPop(){ hideTextBar(); }
+function hideTextBar(){
+  var d=tsbEl();
+  if(!d) return;
+  if(!d.hidden) d.hidden=true;
+  tsb.open=false;
+  tsbSetPanel(false,true);
+  tsbPadClear();
 }
 function currentRichSelection(){
   var sel=window.getSelection();
@@ -4706,125 +4969,344 @@ function currentRichSelection(){
   if(!String(r).replace(/\s+/g,'').length) return null;
   var ed=richEditorOf(r.startContainer);
   if(!ed || !ed.contains(r.endContainer)) return null;
-  /* 화면에 보이지 않는 편집칸(미리보기 모드 등)에는 팝업을 띄우지 않는다 */
+  /* 화면에 보이지 않는 편집칸(미리보기 모드 등)에는 바를 띄우지 않는다 */
   if(!ed.getClientRects().length) return null;
   var rects=r.getClientRects();
   if(!rects.length || (!rects[0].width && !rects[0].height)) return null;
   return {range:r,ed:ed};
 }
-function selPopSwatch(act,val,cur,label){
-  if(act==='bg'){
-    var cls='sp-sw'+(val?'':' none')+(cur===val?' cur':'');
-    return '<button type="button" class="'+cls+'" data-act="bg" data-val="'+esc(val)+'" aria-label="'+esc(label||val||'배경 없음')+'" title="'+esc(label||val||'배경 없음')+'"'+(val?' style="background:'+esc(val)+'"':'')+'></button>';
+/* 바가 열려 있는 동안 스크롤 영역 아래에 바 높이만큼 여유를 줘서 마지막 줄도 바 위로 올릴 수 있게 한다 */
+function tsbPadClear(){
+  if(tsb.padded){
+    try{ tsb.padded.style.paddingBottom=tsb.paddedPrev||''; }catch(e){}
+    tsb.padded=null;
   }
-  var col=val||'#2B2923';
-  return '<button type="button" class="sp-sw sp-a'+((cur||'')===(val||'')?' cur':'')+'" data-act="fg" data-val="'+esc(val)+'" style="color:'+esc(col)+'" aria-label="'+esc(label||val||'기본 글자색')+'" title="'+esc(label||val||'기본 글자색')+'">A</button>';
 }
-function renderSelPop(range){
-  var p=selPopEl();
-  if(!p) return;
-  var cur=richStyleOfNode(range.startContainer,richEditorOf(range.startContainer));
-  var rec=document.getElementById('spRecent');
-  var recSec=document.getElementById('spRecentSec');
+function tsbPadAdjust(){
+  var d=tsbEl();
+  if(!d || d.hidden){ tsbPadClear(); return; }
+  var sc=tsbScrollParent(tsb.ed);
+  if(!sc){ tsbPadClear(); return; }
+  if(tsb.padded && tsb.padded!==sc) tsbPadClear();
+  if(!tsb.padded){ tsb.paddedPrev=sc.style.paddingBottom||''; tsb.padded=sc; }
+  var h=d.getBoundingClientRect().height||0;
+  sc.style.paddingBottom=Math.round(h+16)+'px';
+}
+function tsbFade(){
+  var s=document.getElementById('tsbScroll');
+  if(!s) return;
+  var max=s.scrollWidth-s.clientWidth;
+  s.classList.toggle('fade-r', max>2 && s.scrollLeft<max-2);
+  s.classList.toggle('fade-l', s.scrollLeft>2);
+}
+function tsbLayout(){
+  var d=tsbEl();
+  if(!d || d.hidden) return;
+  var v=tsbVv();
+  var maxW=Math.min(520, Math.max(240, v.w-16));
+  d.style.left=Math.round(v.left+(v.w-maxW)/2)+'px';
+  d.style.width=Math.round(maxW)+'px';
+  d.style.bottom=Math.round(v.bottom)+'px';
+  d.style.paddingBottom=(v.bottom>1)?'8px':'calc(env(safe-area-inset-bottom,0px) + 8px)';
+  tsbPadAdjust();
+  tsbFade();
+}
+function richAlignOfNode(node,edges){
+  var ed=edges;
+  var el=node&&node.nodeType===1?node:(node?node.parentElement:null);
+  while(el && el!==ed){
+    var al='';
+    try{ al=String(window.getComputedStyle(el).textAlign||''); }catch(e){ al=''; }
+    if(al==='center') return 'center';
+    if(al==='right'||al==='end'||al==='-webkit-right') return 'right';
+    if(al==='left'||al==='start'||al==='-webkit-left') return 'left';
+    el=el.parentElement;
+  }
+  return 'left';
+}
+function tsbState(){
+  var st={b:false,i:false,u:false,s:false,align:'left',bg:'',fg:''};
+  var r=tsb.range;
+  if(!r) return st;
+  var ed=richEditorOf(r.startContainer)||tsb.ed;
+  if(!ed) return st;
+  var m=richMarksOfNode(r.startContainer,ed);
+  st.b=m.b; st.i=m.i; st.u=m.u; st.s=m.s;
+  st.align=richAlignOfNode(r.startContainer,ed);
+  var c=richStyleOfNode(r.startContainer,ed);
+  st.bg=c.bg; st.fg=c.fg;
+  return st;
+}
+function tsbRenderState(){
+  var bar=tsbBarEl();
+  if(!bar) return;
+  var st=tsbState();
+  var map={bold:'b',underline:'u',italic:'i',strike:'s'};
+  Object.keys(map).forEach(function(act){
+    var btn=bar.querySelector('[data-act="'+act+'"]');
+    if(!btn) return;
+    var on=!!st[map[act]];
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+  ['left','center','right'].forEach(function(al){
+    var btn=bar.querySelector('[data-act="align-'+al+'"]');
+    if(!btn) return;
+    var on=(st.align===al);
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+  var c=bar.querySelector('[data-act="color"]');
+  if(c){
+    c.classList.toggle('open',!!tsb.panel);
+    c.setAttribute('aria-pressed',tsb.panel?'true':'false');
+    var ga=c.querySelector('.ga');
+    if(ga){
+      ga.style.background=st.bg||'';
+      ga.style.color=st.fg||'';
+    }
+  }
+}
+function tsbLabelOf(val){
+  var i;
+  for(i=0;i<RICH_BG.length;i++) if(RICH_BG[i][1]===val) return RICH_BG[i][0]+' 배경';
+  for(i=0;i<RICH_FG.length;i++) if(RICH_FG[i][1]===val) return RICH_FG[i][0]+' 텍스트';
+  return String(val||'');
+}
+function tsbCardHtml(act,val,label,st){
+  var cur=((act==='fg'?st.fg:st.bg)||'');
+  var on=(cur===(val||''));
+  var glyph;
+  if(act==='fg') glyph='<span class="cg" style="color:'+(val?esc(val):'var(--ink)')+'">가</span>';
+  else glyph='<span class="cw'+(val?'':' none')+'"'+(val?' style="background:'+esc(val)+'"':'')+'></span>';
+  return '<button type="button" class="tsb-card'+(on?' on':'')+'" data-act="'+act+'" data-val="'+esc(val)+'"'
+    +' aria-pressed="'+(on?'true':'false')+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'
+    +glyph+'<span class="cl">'+esc(label)+'</span><span class="ck" aria-hidden="true">✓</span></button>';
+}
+function tsbChipHtml(act,val,st){
+  var cur=((act==='fg'?st.fg:st.bg)||'');
+  var on=(cur===(val||''));
+  var style=(act==='fg')?('color:'+val):('background:'+val);
+  var lab=tsbLabelOf(val);
+  return '<button type="button" class="tsb-chip'+(on?' on':'')+'" data-act="'+act+'" data-val="'+esc(val)+'" style="'+esc(style)+'"'
+    +' aria-label="'+esc(lab)+'" title="'+esc(lab)+'">'+(act==='fg'?'가':'')+'</button>';
+}
+function tsbRenderColors(){
+  var st=tsbState();
+  var rec=document.getElementById('tsbRecent'), recSec=document.getElementById('tsbRecentSec');
   var items=[];
-  (richRecent.bg||[]).forEach(function(v){ items.push({act:'bg',val:v}); });
   (richRecent.fg||[]).forEach(function(v){ items.push({act:'fg',val:v}); });
-  if(rec && recSec){
-    rec.innerHTML=items.map(function(it){
-      var label='';
-      RICH_BG.concat(RICH_FG).forEach(function(pair){ if(pair[1]===it.val) label=pair[0]; });
-      return selPopSwatch(it.act,it.val,it.act==='bg'?cur.bg:cur.fg,label);
-    }).join('');
-    recSec.hidden=!items.length;
+  (richRecent.bg||[]).forEach(function(v){ items.push({act:'bg',val:v}); });
+  if(rec) rec.innerHTML=items.map(function(it){ return tsbChipHtml(it.act,it.val,st); }).join('');
+  if(recSec) recSec.hidden=!items.length;
+  var fg=document.getElementById('tsbFg');
+  if(fg){
+    var list=[{v:'',l:'기본 글자색'}];
+    RICH_FG.forEach(function(p){ list.push({v:p[1],l:p[0]+' 텍스트'}); });
+    fg.innerHTML=list.map(function(o){ return tsbCardHtml('fg',o.v,o.l,st); }).join('');
   }
-  var bg=document.getElementById('spBg');
-  if(bg) bg.innerHTML=selPopSwatch('bg','',cur.bg,'배경 없음')+RICH_BG.map(function(pair){ return selPopSwatch('bg',pair[1],cur.bg,pair[0]); }).join('');
-  var fg=document.getElementById('spFg');
-  if(fg) fg.innerHTML=selPopSwatch('fg','',cur.fg,'기본 글자색')+RICH_FG.map(function(pair){ return selPopSwatch('fg',pair[1],cur.fg,pair[0]); }).join('');
-}
-function placeSelPop(range){
-  var p=selPopEl();
-  if(!p || p.hidden) return;
-  var rect=range.getBoundingClientRect();
-  if(!rect || (!rect.width && !rect.height)){
-    try{ rect=range.getClientRects()[0]||rect; }catch(e){}
+  var bg=document.getElementById('tsbBg');
+  if(bg){
+    var list2=[{v:'',l:'배경 없음'}];
+    RICH_BG.forEach(function(p){ list2.push({v:p[1],l:p[0]+' 배경'}); });
+    bg.innerHTML=list2.map(function(o){ return tsbCardHtml('bg',o.v,o.l,st); }).join('');
   }
-  var vv=window.visualViewport;
-  var ox=vv?vv.offsetLeft:0, oy=vv?vv.offsetTop:0;
-  var vw=vv?vv.width:window.innerWidth, vh=vv?vv.height:window.innerHeight;
-  var pw=p.offsetWidth, ph=p.offsetHeight;
-  var left=rect.left+rect.width/2-pw/2;
-  left=Math.max(ox+8, Math.min(left, ox+vw-pw-8));
-  /* iOS 기본 메뉴가 선택 영역 위에 뜨므로 아래쪽을 우선, 자리가 없을 때만 위로 */
-  var top=rect.bottom+10;
-  if(top+ph>oy+vh-8) top=rect.top-ph-10;
-  if(top<oy+8) top=oy+8;
-  p.style.left=Math.round(left)+'px';
-  p.style.top=Math.round(top)+'px';
 }
-function showSelPop(range){
-  var p=selPopEl();
+function tsbSetPanel(open,silent){
+  var p=tsbPanelEl();
   if(!p) return;
-  richPop.range=range.cloneRange();
-  p.hidden=false;
-  renderSelPop(range);
-  placeSelPop(range);
-  richPop.open=true;
-}
-function scheduleSelPop(delay){
-  clearTimeout(richPop.timer);
-  richPop.timer=setTimeout(function(){
-    if(Date.now()<richPop.suppress) return;
-    var cur=currentRichSelection();
-    if(!cur){ hideSelPop(); return; }
-    showSelPop(cur.range);
-  }, delay||180);
-}
-function pushRecent(act,val){
-  var arr=act==='bg'?richRecent.bg:richRecent.fg;
-  var i=arr.indexOf(val);
-  if(i>-1) arr.splice(i,1);
-  arr.unshift(val);
-  if(arr.length>5) arr.length=5;
-  saveRichRecent();
-}
-function applySelPop(act,val){
-  var range=richPop.range;
-  if(!range) return;
-  if(act==='clear'){
-    richApply(range,function(s){ delete s.bg; delete s.fg; });
-  }else if(act==='bg'){
-    richApply(range,function(s){ if(val) s.bg=val; else delete s.bg; });
-  }else{
-    richApply(range,function(s){ if(val) s.fg=val; else delete s.fg; });
+  var want=!!open;
+  if(p.hidden===!want && tsb.panel===want){ if(!silent) tsbLayout(); return; }
+  p.hidden=!want;
+  tsb.panel=want;
+  if(want){
+    var v=tsbVv();
+    p.style.maxHeight=Math.max(148,Math.min(300,Math.round(v.h*0.45)))+'px';
+    tsbRenderColors();
   }
+  var c=tsbBarEl() && tsbBarEl().querySelector('[data-act="color"]');
+  if(c){ c.classList.toggle('open',want); c.setAttribute('aria-pressed',want?'true':'false'); }
+  if(silent) return;
+  tsbLayout();
+  if(want && tsb.open){
+    requestAnimationFrame(function(){ tsbLayout(); tsbEnsureSelectionVisible(); });
+  }
+}
+function tsbScrollParent(el){
+  var n=el&&el.parentElement;
+  while(n && n!==document.body && n!==document.documentElement){
+    var cs=null;
+    try{ cs=window.getComputedStyle(n); }catch(e){ cs=null; }
+    if(cs && /(auto|scroll)/.test(String(cs.overflowY)) && n.scrollHeight>n.clientHeight+2) return n;
+    n=n.parentElement;
+  }
+  return null;
+}
+function tsbScrollBy(delta){
+  if(!delta) return;
+  var sc=tsbScrollParent(tsb.ed);
+  try{
+    if(sc) sc.scrollBy({top:delta,behavior:'smooth'});
+    else window.scrollBy({top:delta,behavior:'smooth'});
+  }catch(e){
+    if(sc) sc.scrollTop+=delta; else window.scrollBy(0,delta);
+  }
+}
+/* 선택한 글자가 바(와 색상 패널)에 가려지지 않도록 편집칸을 부드럽게 스크롤 */
+function tsbEnsureSelectionVisible(){
+  var r=tsb.range;
+  if(!r) return;
+  var d=tsbEl();
+  if(!d || d.hidden) return;
+  var dockTop=d.getBoundingClientRect().top;
+  var rect=null;
+  try{ rect=r.getBoundingClientRect(); }catch(e){ rect=null; }
+  if(!rect || (!rect.width && !rect.height)){
+    try{ var rs=r.getClientRects(); if(rs.length) rect=rs[rs.length-1]; }catch(e){}
+  }
+  if(!rect || (!rect.width && !rect.height)) return;
+  var v=tsbVv(), delta=0, limit=dockTop-14;
+  if(rect.bottom>limit) delta=rect.bottom-limit+4;
+  else if(rect.top<v.top+10) delta=rect.top-(v.top+10)-4;
+  if(Math.abs(delta)<2) return;
+  tsbScrollBy(delta);
+}
+function tsbRestore(){
+  var r=tsb.range;
+  if(!r) return null;
+  var ed=richEditorOf(r.startContainer);
+  if(!ed || !ed.contains(r.endContainer)) return null;
+  try{ ed.focus({preventScroll:true}); }catch(e){ try{ ed.focus(); }catch(_){} }
+  var sel=window.getSelection();
+  try{ sel.removeAllRanges(); sel.addRange(r); }catch(e){ return null; }
+  return ed;
+}
+function tsbAfterChange(){
+  var sel=window.getSelection(), ed=null, r=null;
+  if(sel && sel.rangeCount){
+    r=sel.getRangeAt(0);
+    ed=richEditorOf(r.startContainer);
+  }
+  if(ed){ tsb.ed=ed; if(!r.collapsed) tsb.range=r.cloneRange(); }
+  if(tsb.ed) tsb.ed.dispatchEvent(new Event('input',{bubbles:true}));
+  tsb.sup=Date.now()+220;
+  tsb.hold=Date.now()+900;
+  tsbRenderState();
+  if(tsb.panel) tsbRenderColors();
+  tsbLayout();
+}
+var TSB_CMDS={bold:'bold',italic:'italic',underline:'underline',strike:'strikeThrough',
+  'align-left':'justifyLeft','align-center':'justifyCenter','align-right':'justifyRight'};
+function tsbApplyCmd(act){
+  var cmd=TSB_CMDS[act];
+  if(!cmd) return;
+  if(!tsbRestore()) return;
+  try{ document.execCommand('styleWithCSS',false,false); }catch(e){}
+  try{ document.execCommand(cmd,false,null); }catch(e){}
+  tsbAfterChange();
+}
+function tsbApplyColor(act,val){
+  if(!tsbRestore()) return;
+  var sel=window.getSelection();
+  if(!sel || !sel.rangeCount) return;
+  var range=sel.getRangeAt(0);
+  richApply(range,function(s){
+    if(act==='bg') s.bg=val||'';
+    else s.fg=val||'';
+  });
   if(val) pushRecent(act,val);
-  var ed=richEditorOf(range.startContainer);
-  if(ed) ed.dispatchEvent(new Event('input',{bubbles:true}));
-  hideSelPop();
-  richPop.suppress=Date.now()+450;
+  tsbAfterChange();
+}
+function tsbClearFormat(){
+  if(!tsbRestore()) return;
+  var sel=window.getSelection();
+  if(sel && sel.rangeCount){
+    var range=sel.getRangeAt(0);
+    if(!range.collapsed){
+      richApply(range,function(s){ s.bg=''; s.fg=''; s.b=false; s.i=false; s.u=false; s.s=false; });
+    }
+  }
+  try{ document.execCommand('styleWithCSS',false,false); }catch(e){}
+  try{ document.execCommand('justifyLeft',false,null); }catch(e){}
+  tsbAfterChange();
+}
+function tsbOpen(range,ed){
+  var d=tsbEl();
+  if(!d) return;
+  var wasOpen=tsb.open;
+  tsb.range=range.cloneRange();
+  tsb.ed=ed||richEditorOf(range.startContainer);
+  if(d.hidden) d.hidden=false;
+  tsb.open=true;
+  tsbRenderState();
+  tsbLayout();
+  var sc=document.getElementById('tsbScroll');
+  if(!wasOpen && sc){ try{ sc.scrollLeft=0; }catch(e){} tsbFade(); }
+  if(!wasOpen){
+    requestAnimationFrame(function(){ tsbLayout(); tsbEnsureSelectionVisible(); });
+    setTimeout(function(){ if(tsb.open){ tsbLayout(); tsbEnsureSelectionVisible(); } },170);
+  }else if(tsb.panel){
+    tsbEnsureSelectionVisible();
+  }
+}
+function tsbSchedule(delay){
+  clearTimeout(tsb.timer);
+  tsb.timer=setTimeout(function(){
+    if(Date.now()<tsb.sup) return;
+    var cur=currentRichSelection();
+    if(!cur){
+      /* 편집칸 바깥을 새로 선택했다면 곰바로 닫고, 바를 누르는 중이면 잠시 유지 */
+      var sel=window.getSelection();
+      var outside=!!(sel && sel.rangeCount && !sel.isCollapsed && !richEditorOf(sel.getRangeAt(0).startContainer));
+      if(!outside && Date.now()<tsb.hold) return;
+      hideTextBar();
+      return;
+    }
+    tsbOpen(cur.range,cur.ed);
+  },delay||180);
 }
 function initRichEditors(){
-  var p=selPopEl();
-  if(!p) return;
-  if(p.dataset.bound==='1') return;
-  p.dataset.bound='1';
-  /* 팝업을 누르는 동안 선택이 풀리지 않게 */
-  p.addEventListener('mousedown',function(e){ e.preventDefault(); });
-  p.addEventListener('pointerdown',function(e){ e.preventDefault(); },{passive:false});
-  p.addEventListener('click',function(e){
-    var b=e.target.closest('[data-act]');
-    if(!b) return;
-    e.preventDefault();
-    applySelPop(b.dataset.act,b.dataset.val||'');
+  var d=tsbEl();
+  if(!d) return;
+  if(d.dataset.bound==='1') return;
+  d.dataset.bound='1';
+  /* 바를 누르는 동안에는 선택이 풀리지 않게 (버튼에서만 기본 동작을 막는다) */
+  d.addEventListener('pointerdown',function(e){
+    tsb.hold=Date.now()+1000;
+    if(e.target.closest && e.target.closest('button')) e.preventDefault();
+  },{passive:false});
+  d.addEventListener('mousedown',function(e){
+    tsb.hold=Date.now()+1000;
+    if(e.target.closest && e.target.closest('button')) e.preventDefault();
   });
-  var clear=document.getElementById('spClear');
-  if(clear) clear.addEventListener('click',function(e){ e.preventDefault(); applySelPop('clear',''); });
-  document.addEventListener('mouseup',function(){ scheduleSelPop(160); },true);
-  document.addEventListener('touchend',function(){ scheduleSelPop(190); },true);
-  document.addEventListener('selectionchange',function(){ scheduleSelPop(200); });
+  d.addEventListener('touchstart',function(){ tsb.hold=Date.now()+1000; },{passive:true});
+  var sc=document.getElementById('tsbScroll');
+  if(sc) sc.addEventListener('scroll',function(){ tsbFade(); },{passive:true});
+  d.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');
+    if(!b){
+      /* 색상 패널의 빈 곳을 누르면 패널만 접는다 */
+      if(tsb.panel && e.target.closest && e.target.closest('#tsbPanel')){ tsbSetPanel(false); }
+      return;
+    }
+    e.preventDefault();
+    e.stopPropagation();
+    var act=b.dataset.act;
+    if(act==='close'){ hideTextBar(); return; }
+    if(act==='color'){ tsbSetPanel(!tsb.panel); return; }
+    if(act==='bg'||act==='fg'){ tsbApplyColor(act,b.dataset.val||''); return; }
+    if(act==='clear'){ tsbClearFormat(); return; }
+    tsbApplyCmd(act);
+  });
+  document.addEventListener('mouseup',function(){ tsbSchedule(150); },true);
+  document.addEventListener('touchend',function(){ tsbSchedule(180); },true);
+  document.addEventListener('selectionchange',function(){ tsbSchedule(200); });
   document.addEventListener('keydown',function(e){
-    if(e.key==='Escape' && richPop.open){ e.preventDefault(); e.stopPropagation(); hideSelPop(); return; }
+    if(e.key==='Escape' && tsb.open){
+      e.preventDefault(); e.stopPropagation();
+      if(tsb.panel) tsbSetPanel(false); else hideTextBar();
+      return;
+    }
     var el=e.target;
     if(!el || !el.classList || !el.classList.contains('re-box')) return;
     if(e.key==='Enter' && !e.isComposing){
@@ -4847,14 +5329,17 @@ function initRichEditors(){
     try{ document.execCommand('insertHTML',false,safe); }catch(_){}
     edRefreshEmpty(el);
   },true);
-  document.addEventListener('scroll',hideSelPop,true);
   document.addEventListener('click',function(e){
-    if(!richPop.open) return;
-    if(e.target.closest && (e.target.closest('#selPop') || e.target.closest('.re-box'))) return;
-    hideSelPop();
+    if(!tsb.open) return;
+    if(e.target.closest && (e.target.closest('#tsbDock') || e.target.closest('.re-box'))) return;
+    hideTextBar();
   },true);
-  window.addEventListener('scroll',hideSelPop,{passive:true});
-  window.addEventListener('resize',hideSelPop);
+  window.addEventListener('resize',function(){ tsbLayout(); });
+  window.addEventListener('scroll',function(){ tsbLayout(); },{passive:true});
+  if(window.visualViewport){
+    window.visualViewport.addEventListener('resize',function(){ tsbLayout(); tsbEnsureSelectionVisible(); });
+    window.visualViewport.addEventListener('scroll',function(){ tsbLayout(); });
+  }
   document.addEventListener('input',function(e){
     var el=e.target;
     if(el && el.classList && el.classList.contains('re-box') && el.getAttribute('contenteditable')==='true') edRefreshEmpty(el);
