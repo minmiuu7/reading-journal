@@ -194,7 +194,7 @@ h1.app-title{margin:0;font-size:33px;line-height:1.05;font-weight:800;letter-spa
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px;margin-top:5px}
 .book-card{display:flex;flex-direction:column;gap:7px;height:100%;text-align:left;justify-content:flex-start;
   background:#FFFFFF;border:1.5px solid #111111;border-radius:12px;padding:7px 7px 8px}
-@media(max-width:600px){ .book-card{padding:5px 5px 6px;border-radius:10px} }
+@media(max-width:600px){ .book-card{padding:4px 4px 5px;border-radius:10px} }
 .cover{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:2/3;background:#EFE9DC;box-shadow:0 5px 14px rgba(64,55,38,.16),0 1px 2px rgba(64,55,38,.14);transition:transform .18s,box-shadow .18s}
 .cover img{width:100%;height:100%;object-fit:contain;display:block;background:#F7F2E8}
 .cover::after{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(60,50,30,.07);pointer-events:none}
@@ -394,7 +394,7 @@ button.cal-title[aria-expanded="true"]{background:var(--olive-wash)}
 .card-cta.first:hover{background:var(--olive-deep);color:#111111}
 .book-card:focus-visible{outline:2.5px solid var(--field-focus);outline-offset:4px;border-radius:8px}
 body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);outline-offset:4px;border-radius:8px}
-@media(max-width:420px){ .card-foot{gap:2px} .card-cta{font-size:9.5px;padding:3px 4px} .card-date{font-size:8.5px;padding:1px 4px;letter-spacing:-.02em} }
+@media(max-width:420px){ .card-foot{gap:2px} .card-cta{font-size:9px;padding:2px 5px} .card-date{font-size:8px;padding:1px 4px;letter-spacing:-.02em} }
 @media(max-width:360px){ .card-foot{gap:2px} .card-cta{font-size:8.5px;padding:3px 4px} .card-date{font-size:8px;padding:1px 4px} .card-last{font-size:9.5px} }
 
 /* ============ 인용·쪽수·내 생각 기록 ============ */
@@ -453,7 +453,7 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .entry-empty[hidden]{display:none}
 
 /* 캘린더 기록 점 */
-/* 기록 점 — 왼쪽 위(날짜 숫자와 대칭)에 형광 라임, 흰 칸·어두운 표지 모두에서 또렷하게 */
+/* 기록 점 — 왼쪽 위(날짜 숫자와 대칭)에 오렌지, 흰 칸·어두운 표지 모두에서 또렷하게 */
 .cal-cell .cal-dot{position:absolute;top:5px;left:5px;width:8px;height:8px;border-radius:50%;background:var(--orange);
   box-shadow:0 0 0 1.5px #FFFFFF,0 0 0 3px rgba(17,17,17,.85);
   z-index:4;pointer-events:none}
@@ -1141,7 +1141,7 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
   </div>
   <div class="cal-week" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
   <div class="cal-grid" id="calGrid" role="grid" aria-label="독서 캘린더"></div>
-  <p class="cal-hint" id="calHint">책의 <b>시작일</b>에는 그 책의 표지가 보이고, 문장·메모 기록이나 <b>생각 노트</b>를 남긴 날에는 <b>형광 점</b>이 찍힙니다. 점이 있는 날을 누르면 그날 남긴 기록을 모아서 볼 수 있고, 위의 날짜 칸에 날짜를 골라 바로 그날로 이동할 수 있어요. 생각 노트의 날짜는 책 상세의 <b>노트 날짜</b>에서 바꾸거나 그 점만 끌 수 있어요.</p>
+  <p class="cal-hint" id="calHint">책의 <b>시작일</b>에는 그 책의 표지가 보이고, 문장·메모 기록이나 <b>생각 노트</b>를 남긴 날에는 <b>주황 점</b>이 찍힙니다. 점이 있는 날을 누르면 그날 남긴 기록을 모아서 볼 수 있고, 위의 날짜 칸에 날짜를 골라 바로 그날로 이동할 수 있어요. 생각 노트의 날짜는 책 상세의 <b>노트 날짜</b>에서 바꾸거나 그 점만 끌 수 있어요.</p>
   <p class="foot">이 달에 시작한 책 <b id="calMonthDays">0일</b> · 달을 옮겨 지난 기록도 볼 수 있어요.</p>
 </main>
 
@@ -1284,7 +1284,7 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
             <input id="noteDate" type="date" class="date-input" aria-label="생각 노트 날짜">
             <button type="button" class="mini-btn" id="noteDateToday">오늘</button>
             <button type="button" class="mini-btn" id="noteDateHide" aria-pressed="false" aria-label="캘린더에 이 생각 노트 점 끄기" title="캘린더에 이 생각 노트 점 끄기">점 끄기</button>
-            <p class="nd-hint" id="noteDateHint">이 날짜에 캘린더에 형광 점이 찍혀요.</p>
+            <p class="nd-hint" id="noteDateHint">이 날짜에 캘린더에 주황 점이 찍혀요.</p>
           </div>
           <div class="toolbar" id="mdToolbar">
             <button type="button" data-md="h">인덱스</button>
@@ -2267,7 +2267,7 @@ function renderNoteDateRow(b){
     hide.setAttribute('title',off?'캘린더에 이 생각 노트 점 다시 표시':'캘린더에 이 생각 노트 점 끄기');
     hide.setAttribute('aria-pressed',off?'true':'false');
   }
-  if(hint) hint.textContent=off?'이 노트는 캘린더에 점을 찍지 않아요.':'이 날짜에 캘린더에 형광 점이 찍혀요.';
+  if(hint) hint.textContent=off?'이 노트는 캘린더에 점을 찍지 않아요.':'이 날짜에 캘린더에 주황 점이 찍혀요.';
 }
 function notesByDate(){
   var map={};
