@@ -4332,6 +4332,11 @@ function autoGrow(el){
   var minH=parseFloat(el.getAttribute('data-min-h'))||22;
   var h=Math.max(minH,el.scrollHeight);
   el.style.height=h+'px';
+  /* 줄높이가 소수점(예: 12.5px × 1.65 = 20.625px)이라 마지막 줄이 1px 잘리는 브라우저가 있어 한 번 더 맞춘다 */
+  for(var i=0;i<2 && el.scrollHeight>el.clientHeight;i++){
+    h=el.clientHeight+(el.scrollHeight-el.clientHeight);
+    el.style.height=h+'px';
+  }
   el.style.overflowY='hidden';
 }
 function autoGrowBoxes(){
