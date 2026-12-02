@@ -110,6 +110,8 @@
   --r-lg:22px;
   --r-md:16px;
   --tabbar-h:calc(62px + env(safe-area-inset-bottom));
+  /* 버튼 글자 크기 — '하이라이트 모아보기' 버튼과 읽는 이유·후기 박스가 이 값을 함께 씁니다 */
+  --btn-fs:12.5px;
   --sans:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,sans-serif;
   /* 폰트 설정(⚙️)에서 바뀌는 값 · 기본은 시스템 산세리프 */
   --font-app:var(--sans);
@@ -581,7 +583,7 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 /* 상태 변경 바 활성 = 오렌지 포인트 컬러 */
 .status-switch button.active{background:var(--orange);color:#FFFFFF;box-shadow:var(--seg-shadow);font-weight:800}
 .hero-actions{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 18px}
-.btn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;transition:all .15s}
+.btn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:8px 14px;font-size:var(--btn-fs);font-weight:700;letter-spacing:-.02em;transition:all .15s}
 /* 주요 액션(하이라이트 모아보기 등) = 강조색 */
 .btn-olive{background:var(--chip-active-bg);color:var(--chip-active-ink)}
 .btn-olive:hover{filter:brightness(.95) saturate(1.04)}
@@ -592,12 +594,12 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .reason-card{background:#FFF0E8;border:1.5px solid #111111;border-radius:12px;padding:10px 14px 11px;margin-bottom:16px}
 .hero + .reason-card{margin-top:16px}
 .reason-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--orange);opacity:1;margin-bottom:3px;text-transform:uppercase}
-.reason-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:13.5px;line-height:1.65;color:#111111;letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none}
+.reason-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:var(--btn-fs);line-height:1.65;color:#111111;letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none;overflow-wrap:anywhere}
 .reason-card textarea::placeholder{color:#9A6A50;opacity:.9}
 /* 후기 — 같은 컴팩트 자동 확장 박스, 연한 라임 틴트 + 블랙 라인 */
 .review-card{background:#F4FBC4;border:1.5px solid #111111;border-radius:12px;padding:10px 14px 11px;margin-bottom:0}
 .review-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#111111;opacity:1;margin-bottom:3px;text-transform:uppercase}
-.review-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:13.5px;line-height:1.65;color:#111111;letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none}
+.review-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:var(--btn-fs);line-height:1.65;color:#111111;letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none;overflow-wrap:anywhere}
 .review-card textarea::placeholder{color:#6B7A2A;opacity:.9}
 
 /* 독서 노트 통합 카드 — 인용 기록 + 생각 노트 */
@@ -966,6 +968,8 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 @media (max-width:768px),(pointer:coarse){
   input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"],.re-box[contenteditable="false"]{font-size:16px !important}
   input[type="date"],input[type="number"]{min-height:1.2em}
+  /* 예외 — 읽는 이유·후기 틴트 박스는 버튼과 같은 글자 크기(--btn-fs)로. 위 16px 규칙보다 우선합니다. */
+  .reason-card textarea,.review-card textarea{font-size:var(--btn-fs) !important}
 }
 /* 날짜 입력칸 — 아이폰 사파리는 input[type=date] 안쪽 글자를 칸 위쪽에 붙여 그립니다(WebKit 139848).
    그래서 칸 자체를 flex 로 두고 안쪽 글자 상자(::-webkit-date-and-time-value)도 flex 세로 중앙에 놓아,
@@ -3571,6 +3575,7 @@ function applyFontSettings(){
   var root=document.documentElement;
   root.style.setProperty('--font-app',(scope==='all'&&stack)?stack:SANS_STACK);
   root.style.setProperty('--font-note',stack||SANS_STACK);
+  autoGrowBoxes();
 }
 function loadPreviewFonts(){
   Object.keys(FONT_PRESETS).forEach(function(p){
@@ -4317,9 +4322,21 @@ function fillDetail(b){
   $('#saveState').textContent='자동 저장됨';
   $('#saveState').className='saving saved';
 }
+/* 읽는 이유·후기 — 내용 길이에 맞춰 높이를 늘려 글자가 잘리지 않게 한다.
+   · 시트가 display:none 이면 scrollHeight 가 0이라 잴 수 없으므로, 보이게 된 뒤 다시 부른다.
+   · 줄높이·글꼴이 바뀌어도 어긋나지 않게 scrollHeight 로 매번 다시 잰다. */
 function autoGrow(el){
+  if(!el) return;
+  if(!el.getClientRects().length) return;   /* 숨김 상태 — 나중에 autoGrowBoxes()가 다시 잰다 */
   el.style.height='auto';
-  el.style.height=Math.max(22,el.scrollHeight)+'px';
+  var minH=parseFloat(el.getAttribute('data-min-h'))||22;
+  var h=Math.max(minH,el.scrollHeight);
+  el.style.height=h+'px';
+  el.style.overflowY='hidden';
+}
+function autoGrowBoxes(){
+  autoGrow($('#dReason'));
+  autoGrow($('#dReview'));
 }
 function openDetail(id,push,opts){
   var b=null;
@@ -4333,6 +4350,8 @@ function openDetail(id,push,opts){
   fillDetail(b);
   if(window.__rjSheetSwipeReset) window.__rjSheetSwipeReset();
   $('#sheetWrap').hidden=false;
+  autoGrowBoxes();
+  if(window.requestAnimationFrame) requestAnimationFrame(autoGrowBoxes);
   document.body.classList.add('locked');
   $('#sheetBody').scrollTop=0;
   var sheet=$('#sheetWrap .sheet');
@@ -6596,6 +6615,7 @@ function focusNotes(){
 function focusReview(){
   var v=$('#dReview');
   if(!v) return;
+  autoGrow(v);
   try{ v.scrollIntoView({block:'center'}); }catch(e){}
   setTimeout(function(){ try{ v.focus({preventScroll:true}); }catch(e){} },30);
 }
@@ -7267,12 +7287,12 @@ $('#chipsNext').addEventListener('click',function(){ scrollChips(1); });
 $('#categoryChips').addEventListener('scroll',updateChipsNav,{passive:true});
 $('#categoryChips').addEventListener('scrollend',settleChipsScroll,{passive:true});
 $('#categoryChips').addEventListener('touchend',function(){ setTimeout(settleChipsScroll,80); },{passive:true});
-window.addEventListener('resize',function(){ updateChipsNav(); settleChipsScroll(); });
+window.addEventListener('resize',function(){ updateChipsNav(); settleChipsScroll(); autoGrowBoxes(); });
 window.addEventListener('orientationchange',function(){ setTimeout(function(){ updateChipsNav(); settleChipsScroll(); },150); });
 window.addEventListener('pageshow',function(){ updateChipsNav(); settleChipsScroll(); });
 document.addEventListener('visibilitychange',function(){ if(!document.hidden){ updateChipsNav(); settleChipsScroll(); } });
 if(document.fonts && document.fonts.ready && document.fonts.ready.then){
-  document.fonts.ready.then(function(){ updateChipsNav(); settleChipsScroll(); }).catch(function(){});
+  document.fonts.ready.then(function(){ updateChipsNav(); settleChipsScroll(); autoGrowBoxes(); }).catch(function(){});
 }
 $('#sortSwitch').addEventListener('click',function(e){
   var btn=e.target.closest('button[data-sort]');
