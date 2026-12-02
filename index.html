@@ -177,7 +177,7 @@ h1.app-title{margin:0;font-size:33px;line-height:1.05;font-weight:800;letter-spa
 .chips.is-scroll.at-end{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 100%)}
 .chips-nav{flex:0 0 auto;display:none;place-items:center;width:21px;height:21px;padding:0;border-radius:50%;
-  background:var(--paper);border:1px solid var(--line);color:var(--ink-2);box-shadow:var(--shadow-sm);
+  background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2);box-shadow:var(--shadow-sm);
   transition:opacity .15s,background .15s}
 .chips-nav.show{display:grid}
 .chips-nav:hover{background:var(--panel);border-color:var(--olive-soft);color:var(--accent-text)}
@@ -384,18 +384,23 @@ button.cal-title[aria-expanded="true"]{background:var(--olive-wash)}
 /* ============ 서재 카드 — 마지막 기록 한 줄 · 이어서 기록 ============ */
 .card-entries{flex:1 1 auto;display:flex;flex-direction:column;margin-top:-2px;min-width:0}
 .card-last{margin:0 0 3px;font-size:10.5px;line-height:1.45;color:var(--muted);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card-foot{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;margin-top:auto}
-.card-date{display:inline-flex;align-items:center;flex:0 0 auto;font-size:9px;font-weight:800;letter-spacing:-.01em;
-  color:var(--date-ink,#23517A);background:var(--date-bg,#E1EDF9);border:1px solid var(--date-line,#B7D2EE);border-radius:999px;
-  padding:1px 6px;line-height:1.5;white-space:nowrap;font-variant-numeric:tabular-nums}
-.card-cta{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.02em;color:#FFFFFF;background:var(--orange);border:1.5px solid #111111;border-radius:999px;padding:2.5px 8px;line-height:1.35;white-space:nowrap;transition:background .15s,color .15s}
+.card-foot{display:flex;align-items:center;justify-content:space-between;width:100%;gap:4px;min-width:0;margin-top:auto}
+/* 날짜 배지·이어서 기록·첫 기록은 모두 같은 세로 높이(22px)로 맞춥니다 */
+.card-date{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto;min-width:0;
+  height:22px;min-height:22px;font-size:9.5px;font-weight:800;letter-spacing:-.01em;
+  color:var(--date-ink,#111111);background:var(--date-bg,#FFFFFF);border:1.5px solid var(--date-line,#111111);border-radius:999px;
+  padding:0 7px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.card-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;flex:0 0 auto;
+  height:22px;min-height:22px;font-size:9.5px;font-weight:800;letter-spacing:-.02em;line-height:1;
+  color:#FFFFFF;background:var(--orange);border:1.5px solid #111111;border-radius:999px;padding:0 8px;white-space:nowrap;transition:background .15s,color .15s}
 .card-cta:hover{background:#E0510B}
-.card-cta.first{display:block;width:100%;text-align:center;padding:4px 6px;margin-top:auto;color:#111111;background:var(--lime)}
+.card-cta.first{width:100%;margin-top:auto;color:#111111;background:var(--lime);padding:0 6px}
 .card-cta.first:hover{background:var(--olive-deep);color:#111111}
 .book-card:focus-visible{outline:2.5px solid var(--field-focus);outline-offset:4px;border-radius:8px}
 body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);outline-offset:4px;border-radius:8px}
-@media(max-width:420px){ .card-foot{gap:2px} .card-cta{font-size:9px;padding:2px 5px} .card-date{font-size:8px;padding:1px 4px;letter-spacing:-.02em} }
-@media(max-width:360px){ .card-foot{gap:2px} .card-cta{font-size:8.5px;padding:3px 4px} .card-date{font-size:8px;padding:1px 4px} .card-last{font-size:9.5px} }
+@media(max-width:600px){ .card-foot{gap:2px} .card-date{font-size:8px;padding:0 4px;letter-spacing:-.03em} .card-cta{font-size:8px;padding:0 4px;letter-spacing:-.03em} }
+@media(max-width:360px){ .card-date{font-size:7.5px;padding:0 3px} .card-cta{font-size:7.5px;padding:0 4px} .card-last{font-size:9.5px} }
+@media(max-width:340px){ .card-foot{gap:1px} .card-date{font-size:7px;padding:0 2px} .card-cta{font-size:7px;padding:0 3px} }
 
 /* ============ 인용·쪽수·내 생각 기록 ============ */
 .entries-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:14px 15px 13px;margin-bottom:16px}
@@ -534,18 +539,20 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .hero-cover img{width:100%;height:100%;object-fit:contain;display:block;background:#F7F2E8}
 .hero-meta{min-width:0;padding-top:2px}
 .tag-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}
-.tag{display:inline-flex;align-items:center;border-radius:999px;padding:3.5px 10px;font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
-/* 카테고리 배지 = 강조색(지정 색이 있으면 JS가 그 색으로 덮어씀) */
-.tag-cat{background:var(--chip-active-bg);color:var(--chip-active-ink);border:1px solid var(--chip-active-bg)}
-/* 상태 배지 = 보조색 */
-.st-reading,.st-done,.st-paused{background:var(--accent2);color:var(--on-accent2);border:1px solid var(--accent2)}
+.tag{display:inline-flex;align-items:center;border-radius:999px;padding:3.5px 10px;font-size:11.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;border:1.5px solid #111111}
+/* 카테고리 배지 = 강조색(지정 색이 있으면 JS가 그 색으로 덮어씀) — 테두리는 블랙 라인으로 통일 */
+.tag-cat{background:var(--chip-active-bg);color:var(--chip-active-ink);border:1.5px solid #111111}
+/* 상태 배지 = 오렌지 포인트 컬러 */
+.st-reading,.st-done,.st-paused{background:var(--orange);color:#FFFFFF;border:1.5px solid #111111}
 .no-tag{display:none}
 .hero-title{margin:0 0 5px;font-size:21px;line-height:1.32;font-weight:800;letter-spacing:-.035em;word-break:keep-all}
 .byline{margin:0 0 3px;font-size:12.5px;color:#333333;letter-spacing:-.02em}
 .dates{margin:0;font-size:11.5px;color:#666666;letter-spacing:-.02em;line-height:1.6}
 .dates>span{display:block}
-.date-badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-.date-pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1.5;white-space:nowrap;border:1px solid;font-variant-numeric:tabular-nums}
+/* 시작·완독 알약은 한 줄에 나란히, 서로 붙지 않도록 간격을 둡니다 */
+.dates>.date-badges{display:flex}
+.date-badges{display:flex;flex-wrap:wrap;align-items:center;gap:8px;row-gap:6px}
+.date-pill{display:inline-flex;align-items:center;border-radius:999px;padding:3px 9px;font-size:10.5px;font-weight:800;letter-spacing:-.02em;line-height:1.5;white-space:nowrap;border:1.5px solid;font-variant-numeric:tabular-nums}
 .date-pill.start{background:var(--pill-start-bg,#EEF3DA);border-color:var(--pill-start-line,#C8D88A);color:var(--pill-start-ink,#3F5220)}
 .date-pill.done{background:var(--pill-done-bg,#E7F1FA);border-color:var(--pill-done-line,#C3DCF1);color:var(--pill-done-ink,#2E5C81)}
 .date-pill.empty{background:var(--panel);border-color:var(--line-soft);color:var(--muted)}
@@ -562,10 +569,10 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .note-date-row .mini-btn[aria-pressed="true"]{background:var(--accent2);border-color:var(--accent2);color:var(--on-accent2)}
 .note-date-row .nd-hint{flex:1 1 100%;margin:0;font-size:10.5px;color:#666666;line-height:1.55}
 .cal-hit .ch-dates{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
-.status-switch{display:inline-flex;gap:3px;background:var(--gray-card);border:1px solid var(--line-soft);border-radius:999px;padding:3px;margin-top:12px}
+.status-switch{display:inline-flex;gap:3px;background:#F3F4EE;border:1.5px solid #111111;border-radius:999px;padding:3px;margin-top:12px}
 .status-switch button{border-radius:999px;padding:5.5px 12px;font-size:12px;font-weight:600;color:var(--seg-ink)}
-/* 상태 변경 바 활성 = 보조색 */
-.status-switch button.active{background:var(--accent2);color:var(--on-accent2);box-shadow:var(--seg-shadow);font-weight:800}
+/* 상태 변경 바 활성 = 오렌지 포인트 컬러 */
+.status-switch button.active{background:var(--orange);color:#FFFFFF;box-shadow:var(--seg-shadow);font-weight:800}
 .hero-actions{display:flex;flex-wrap:wrap;gap:7px;margin:16px 0 18px}
 .btn{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:8px 14px;font-size:12.5px;font-weight:700;letter-spacing:-.02em;transition:all .15s}
 /* 주요 액션(하이라이트 모아보기 등) = 강조색 */
@@ -574,26 +581,26 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .btn-ghost{background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2)}
 .btn-ghost:hover{background:var(--panel);border-color:var(--olive-soft);color:var(--accent-text)}
 
-/* reason card */
-.reason-card{background:var(--peach);border:1px solid var(--peach-edge);border-radius:12px;padding:10px 14px 11px;margin-bottom:16px}
+/* reason card — 연한 오렌지 틴트 + 오렌지 라벨 + 블랙 라인 */
+.reason-card{background:#FFF0E8;border:1.5px solid #111111;border-radius:12px;padding:10px 14px 11px;margin-bottom:16px}
 .hero + .reason-card{margin-top:16px}
-.reason-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--peach-ink);opacity:.8;margin-bottom:3px;text-transform:uppercase}
-.reason-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:13.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none}
-.reason-card textarea::placeholder{color:var(--muted);opacity:.85}
-/* 후기 — 읽는 이유와 같은 컴팩트 자동 확장 박스, 테마별 다른 틴트 */
-.review-card{background:var(--review-bg);border:1px solid var(--review-edge);border-radius:12px;padding:10px 14px 11px;margin-bottom:0}
-.review-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--review-ink);opacity:.85;margin-bottom:3px;text-transform:uppercase}
-.review-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:13.5px;line-height:1.65;color:var(--ink-2);letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none}
-.review-card textarea::placeholder{color:var(--muted);opacity:.85}
+.reason-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:var(--orange);opacity:1;margin-bottom:3px;text-transform:uppercase}
+.reason-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:13.5px;line-height:1.65;color:#111111;letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none}
+.reason-card textarea::placeholder{color:#9A6A50;opacity:.9}
+/* 후기 — 같은 컴팩트 자동 확장 박스, 연한 라임 틴트 + 블랙 라인 */
+.review-card{background:#F4FBC4;border:1.5px solid #111111;border-radius:12px;padding:10px 14px 11px;margin-bottom:0}
+.review-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;color:#111111;opacity:1;margin-bottom:3px;text-transform:uppercase}
+.review-card textarea{display:block;width:100%;border:0;background:transparent;resize:none;font-size:13.5px;line-height:1.65;color:#111111;letter-spacing:-.02em;padding:0;min-height:22px;height:22px;overflow:hidden;outline:none}
+.review-card textarea::placeholder{color:#6B7A2A;opacity:.9}
 
 /* 독서 노트 통합 카드 — 인용 기록 + 생각 노트 */
-.notebook-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:15px 15px 12px;margin-bottom:18px}
+.notebook-card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:15px 15px 12px;margin-bottom:18px}
 .notebook-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:11px}
 .notebook-head h3{margin:0;font-size:14.5px;font-weight:800;letter-spacing:-.025em}
 .notebook-card .entries-card,.notebook-card .notes-card{background:transparent;border:0;box-shadow:none;padding:0;margin:0}
 .notebook-div{height:1px;background:var(--line-soft);margin:15px 0 14px}
 /* notes */
-.notes-card{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:15px 15px 12px;margin-bottom:18px}
+.notes-card{background:var(--paper);border:1.5px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow-sm);padding:15px 15px 12px;margin-bottom:18px}
 .notes-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
 .notes-head h3,.notes-head h4{margin:0;font-size:13px;font-weight:800;letter-spacing:-.02em}
 .notes-head h3 span,.notes-head h4 span{font-weight:600;color:#666666;font-size:11px;margin-left:5px}
@@ -954,6 +961,16 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
   input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"],.re-box[contenteditable="false"]{font-size:16px !important}
   input[type="date"],input[type="number"]{min-height:1.2em}
 }
+/* 날짜 입력칸 — 아이폰 사파리에서 input[type=date]가 혼자 커지지 않도록
+   높이·안쪽 여백·줄 높이를 확정하고, 옆 '오늘' 버튼과 같은 높이로 슬림하게 맞춥니다. */
+input.date-input[type="date"],.date-row input[type="date"],.field input[type="date"],.field input.date-input[type="date"]{
+  -webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;
+  height:38px;min-height:38px;max-height:38px;line-height:36px;padding:0 12px;
+  font-family:inherit;font-size:14px;text-align:left;overflow:hidden}
+input.date-input[type="date"]::-webkit-date-and-time-value{margin:0;text-align:left;line-height:1}
+input.date-input[type="date"]::-webkit-datetime-edit{display:block;padding:0;line-height:1}
+input.date-input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0;opacity:.55}
+.note-date-row input.date-input[type="date"]{height:34px;min-height:34px;max-height:34px;line-height:32px;padding:0 10px}
 /* 키보드 접기·다시 열기 토글 */
 .tsb-btn.tsb-kb{width:36px}
 @media (hover:hover) and (pointer:fine){ .tsb-btn.tsb-kb{display:none} }
@@ -1815,7 +1832,8 @@ function relDate(ts){
   if(diff===1) return '어제';
   if(diff<7) return diff+'일 전';
   if(diff<30) return Math.floor(diff/7)+'주 전';
-  return fmtDate(ts);
+  if(/^\d{4}-\d{2}-\d{2}/.test(String(ts))) return fmtDate(ts);
+  return d.getFullYear()+'. '+(d.getMonth()+1)+'. '+d.getDate();
 }
 function debounce(fn,ms){var t=null;return function(){var a=arguments,c=this;clearTimeout(t);t=setTimeout(function(){fn.apply(c,a)},ms)}}
 function downloadFile(name,content,mime){
@@ -4275,11 +4293,11 @@ function fillDetail(b){
   var dcol=categoryColor(b.category);
   if(dcol){
     $('#dCat').style.background=dcol;
-    $('#dCat').style.borderColor=dcol;
+    $('#dCat').style.borderColor='#111111';
     $('#dCat').style.color=inkOn(dcol);
   }else{
     $('#dCat').style.background='';
-    $('#dCat').style.borderColor='';
+    $('#dCat').style.borderColor='#111111';
     $('#dCat').style.color='';
   }
   var st=STATUS[b.status]||STATUS.reading;
