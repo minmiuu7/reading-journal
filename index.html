@@ -176,27 +176,34 @@ h1.app-title{margin:0;font-size:33px;line-height:1.05;font-weight:800;letter-spa
   mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 calc(100% - 14px),transparent 100%)}
 .chips.is-scroll.at-end{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 100%);
   mask-image:linear-gradient(90deg,transparent 0,#000 12px,#000 100%)}
-.chips-nav{flex:0 0 auto;display:none;place-items:center;width:21px;height:21px;padding:0;border-radius:50%;
+.chips-nav{flex:0 0 auto;display:none;place-items:center;width:21px;height:32px;padding:0;border-radius:999px;box-sizing:border-box;
   background:var(--paper);border:1.5px solid var(--line);color:var(--ink-2);box-shadow:var(--shadow-sm);
   transition:opacity .15s,background .15s}
 .chips-nav.show{display:grid}
 .chips-nav:hover{background:var(--panel);border-color:var(--olive-soft);color:var(--accent-text)}
 .chips-nav:disabled{opacity:.32;box-shadow:none;cursor:default}
-.sort-switch{flex:0 0 auto;display:inline-flex;gap:2px;background:#FFFFFF;border:1.5px solid #111111;border-radius:999px;padding:2px;margin-top:0}
-.sort-switch button{border-radius:999px;padding:5px 10px;font-size:11.5px;font-weight:600;color:var(--seg-ink);letter-spacing:-.02em;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
+/* 정렬 스위치·카테고리 칩·화살표는 모두 같은 세로 높이(32px)로 맞춥니다. */
+.sort-switch{flex:0 0 auto;display:inline-flex;align-items:center;gap:2px;height:32px;box-sizing:border-box;background:#FFFFFF;border:1.5px solid #111111;border-radius:999px;padding:2px;margin-top:0}
+.sort-switch button{height:100%;box-sizing:border-box;display:inline-flex;align-items:center;border-radius:999px;padding:0 10px;font-size:11.5px;font-weight:600;color:var(--seg-ink);letter-spacing:-.02em;white-space:nowrap;transition:background .15s,color .15s,box-shadow .15s}
 .sort-switch button.active{background:#111111;color:#FFFFFF;font-weight:800;box-shadow:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{border:1.5px solid var(--chip-line);background:var(--chip-bg);border-radius:999px;padding:7px 14px;font-size:13px;color:var(--chip-ink);white-space:nowrap;letter-spacing:-.02em;transition:all .15s}
+/* 카테고리 칩 — 테두리는 '전체'도 카테고리 칩도 모두 검정 1.5px, 높이는 32px 로 같습니다. */
+.chip{display:inline-flex;align-items:center;height:32px;box-sizing:border-box;border:1.5px solid #111111;
+  background:var(--chip-bg);border-radius:999px;padding:0 14px;font-size:13px;color:var(--chip-ink);
+  white-space:nowrap;letter-spacing:-.02em;transition:background .15s,color .15s,box-shadow .15s}
 .chip .cnt{font-size:11.5px;opacity:.7;margin-left:2px}
-.chip:hover{border-color:var(--olive-soft);background:#FFFFFF}
-.chip.active{background:var(--chip-active-bg);border-color:var(--chip-active-bg);color:var(--chip-active-ink);font-weight:800;box-shadow:var(--seg-shadow)}
+.chip:hover{background:#FFFFFF}
+.chip.active{background:var(--chip-active-bg);border-color:#111111;color:var(--chip-active-ink);font-weight:800;box-shadow:var(--seg-shadow)}
 .chip.active .cnt{color:inherit;opacity:.78}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 11px;margin-top:5px}
 .book-card{display:flex;flex-direction:column;gap:7px;height:100%;text-align:left;justify-content:flex-start;
   background:#FFFFFF;border:1.5px solid #111111;border-radius:12px;padding:7px 7px 8px}
 @media(max-width:600px){ .book-card{padding:4px 4px 5px;border-radius:10px} }
-.cover{position:relative;border-radius:5px;overflow:hidden;aspect-ratio:2/3;background:#EFE9DC;box-shadow:0 5px 14px rgba(64,55,38,.16),0 1px 2px rgba(64,55,38,.14);transition:transform .18s,box-shadow .18s}
-.cover img{width:100%;height:100%;object-fit:contain;display:block;background:#F7F2E8}
+.cover{position:relative;flex:0 0 auto;align-self:stretch;width:100%;height:auto;aspect-ratio:1/1.5;border-radius:5px;overflow:hidden;background:#EFE9DC;box-shadow:0 5px 14px rgba(64,55,38,.16),0 1px 2px rgba(64,55,38,.14);transition:transform .18s,box-shadow .18s}
+/* 표지 그림은 프레임에 꽉 채워 넣습니다(object-fit:cover).
+   원본 비율이 달라도 표지 상단·하단 좌표가 모든 카드에서 같아지고,
+   flex 로 카드 높이가 모자라도 표지가 줄어들지 않습니다(flex:0 0 auto). */
+.cover img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;background:#F7F2E8}
 .cover::after{content:"";position:absolute;inset:0;border-radius:5px;box-shadow:inset 0 0 0 1px rgba(60,50,30,.07);pointer-events:none}
 /* 완독 리본(책갈침 띠지) — 표지 오른쪽 위 모서리 */
 .cover-ribbon{position:absolute;top:0;right:9px;z-index:2;padding:3px 7px 8px;background:var(--olive);color:var(--on-accent);
@@ -245,8 +252,8 @@ h1.app-title{margin:0;font-size:33px;line-height:1.05;font-weight:800;letter-spa
 }
 @media(max-width:360px){
   .shelf-bar{gap:6px}
-  .chips-nav{width:19px;height:19px}
-  .sort-switch button{padding:5px 7px;font-size:10.5px}
+  .chips-nav{width:19px;height:32px}
+  .sort-switch button{padding:0 7px;font-size:10.5px}
 }
 @media(max-width:430px){
   .topbar-inner{padding:12px 16px 10px;gap:10px}
@@ -255,7 +262,7 @@ h1.app-title{margin:0;font-size:33px;line-height:1.05;font-weight:800;letter-spa
   .icon-btn{width:34px;height:34px}
   .sync-badge{height:34px;padding:0 9px;font-size:10.5px}
   .sort-switch{padding:2px}
-  .sort-switch button{padding:5px 8px;font-size:11px}
+  .sort-switch button{padding:0 8px;font-size:11px}
   .chips{gap:6px}
 }
 
@@ -841,8 +848,7 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 /* ============ 카테고리 색상 ============ */
 .chip .cat-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cat,#C9C3B2);
   margin-right:5px;vertical-align:1px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.chip.has-cat{border-color:var(--cat)}
-.chip.has-cat.active{background:var(--cat);border-color:var(--cat);color:var(--cat-ink);box-shadow:none}
+.chip.has-cat.active{background:var(--cat);border-color:#111111;color:var(--cat-ink);box-shadow:none}
 .chip.has-cat.active .cat-dot{background:var(--cat-ink);opacity:.65;box-shadow:none}
 
 .cat-color-list{display:flex;flex-direction:column;gap:6px}
@@ -961,16 +967,22 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
   input:not([type="range"]):not([type="checkbox"]):not([type="radio"]),textarea,select,[contenteditable="true"],.re-box[contenteditable="false"]{font-size:16px !important}
   input[type="date"],input[type="number"]{min-height:1.2em}
 }
-/* 날짜 입력칸 — 아이폰 사파리에서 input[type=date]가 혼자 커지지 않도록
-   높이·안쪽 여백·줄 높이를 확정하고, 옆 '오늘' 버튼과 같은 높이로 슬림하게 맞춥니다. */
+/* 날짜 입력칸 — 아이폰 사파리는 input[type=date] 안쪽 글자를 칸 위쪽에 붙여 그립니다(WebKit 139848).
+   그래서 칸 자체를 flex 로 두고 안쪽 글자 상자(::-webkit-date-and-time-value)도 flex 세로 중앙에 놓아,
+   높이가 어떻든 글자가 칸 정가운데에 오게 합니다. 예전처럼 그 상자에 line-height 를 못 박으면
+   상자가 한 줄 높이로 줄어 글자가 위로 붙습니다. 줄 높이는 손대지 않고 브라우저 기본(normal)을 씁니다. */
+input[type="date"]{-webkit-appearance:none;appearance:none;box-sizing:border-box;
+  display:flex;align-items:center;min-width:0;line-height:normal;overflow:hidden}
+input[type="date"]::-webkit-date-and-time-value{margin:0;text-align:left;line-height:normal;
+  display:flex;align-items:center;justify-content:flex-start;min-height:1.2em}
+input[type="date"]::-webkit-datetime-edit{display:flex;align-items:center;height:100%;padding:0;line-height:normal}
+input[type="date"]::-webkit-datetime-edit-fields-wrapper{display:flex;align-items:center;padding:0}
+input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0;opacity:.55;align-self:center}
+/* 높이·안쪽 여백은 칸마다 따로 정해, 옆 '오늘' 버튼과 같은 높이로 슬림하게 맞춥니다. */
 input.date-input[type="date"],.date-row input[type="date"],.field input[type="date"],.field input.date-input[type="date"]{
-  -webkit-appearance:none;appearance:none;box-sizing:border-box;display:block;
-  height:38px;min-height:38px;max-height:38px;line-height:36px;padding:0 12px;
-  font-family:inherit;font-size:14px;text-align:left;overflow:hidden}
-input.date-input[type="date"]::-webkit-date-and-time-value{margin:0;text-align:left;line-height:1}
-input.date-input[type="date"]::-webkit-datetime-edit{display:block;padding:0;line-height:1}
-input.date-input[type="date"]::-webkit-calendar-picker-indicator{margin:0 0 0 auto;padding:0;opacity:.55}
-.note-date-row input.date-input[type="date"]{height:34px;min-height:34px;max-height:34px;line-height:32px;padding:0 10px}
+  height:38px;min-height:38px;max-height:38px;padding:0 12px;
+  font-family:inherit;font-size:14px;text-align:left}
+.note-date-row input.date-input[type="date"]{height:34px;min-height:34px;max-height:34px;padding:0 8px}
 /* 키보드 접기·다시 열기 토글 */
 .tsb-btn.tsb-kb{width:36px}
 @media (hover:hover) and (pointer:fine){ .tsb-btn.tsb-kb{display:none} }
@@ -2993,7 +3005,7 @@ function saveDB(opts){
 var db=loadDB();
 
 /* ---------------- ui state ---------------- */
-var ui={status:'all',cat:'all',mode:'edit',currentId:null,saving:null,results:[],editingId:null,cover:'',formStatus:'reading',formRating:0,view:'home',calYear:0,calMonth:0,calFocus:'',calMonthSet:false,lastBookId:'',lastBookSeen:false,catAutoValue:'',libQuery:'',entryEditing:null,focusReturn:null,filledId:null};
+var ui={status:'all',cat:'all',mode:'edit',currentId:null,saving:null,results:[],editingId:null,cover:'',formStatus:'reading',formRating:0,view:'home',calYear:0,calMonth:0,calFocus:'',calMonthSet:false,catAutoValue:'',libQuery:'',entryEditing:null,focusReturn:null,filledId:null};
 ui.calYear=new Date().getFullYear();
 ui.calMonth=new Date().getMonth();
 
@@ -3960,33 +3972,13 @@ function openDayNotes(date){
   $('#notesList').innerHTML=html;
   openModal('notesModal');
 }
-function calMonthOfBook(b){
-  var d=String(b&&b.startDate||'');
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) return null;
-  return {y:+d.slice(0,4), m:+d.slice(5,7)-1};
-}
-function calBookById(id){
-  for(var i=0;i<db.books.length;i++){ if(db.books[i].id===id) return db.books[i]; }
-  return null;
-}
 /* 캘린더 탭을 열 때 어느 달부터 볼지:
-   ① 방금 연 책(상세 시트)의 시작일 달 → ② 이미 보던 달 유지 → ③ 가장 최근 시작일 달 → ④ 오늘 */
+   책을 열어 봤다는 이유로 그 책 날짜의 달로 따라가지 않습니다.
+   캘린더 안에서 직접 달을 옮겼으면 그 달을 그대로 두고, 처음 열 때는 오늘 기준 이번 달로 엽니다. */
 function calEnterMonth(){
-  var target=calMonthOfBook(calBookById(ui.currentId));
-  if(!target && ui.lastBookSeen) target=calMonthOfBook(calBookById(ui.lastBookId));
-  ui.lastBookSeen=false;
-  if(target){
-    ui.calYear=target.y; ui.calMonth=target.m; ui.calFocus=''; ui.calMonthSet=true;
-    return;
-  }
   if(ui.calMonthSet) return;
-  var latest=null;
-  db.books.forEach(function(b){
-    var m=calMonthOfBook(b);
-    if(!m) return;
-    if(!latest || String(b.startDate)>latest.date) latest={y:m.y,m:m.m,date:String(b.startDate)};
-  });
-  if(latest){ ui.calYear=latest.y; ui.calMonth=latest.m; ui.calFocus=''; }
+  var now=new Date();
+  ui.calYear=now.getFullYear(); ui.calMonth=now.getMonth(); ui.calFocus='';
   ui.calMonthSet=true;
 }
 function setView(v){
@@ -4338,8 +4330,6 @@ function openDetail(id,push,opts){
   if(ae && ae!==document.body && !$('#sheetWrap').contains(ae)) ui.focusReturn=ae;
   ui.currentId=id;
   ui.mode='edit';
-  ui.lastBookId=id;
-  if(calMonthOfBook(b)) ui.lastBookSeen=true;
   fillDetail(b);
   if(window.__rjSheetSwipeReset) window.__rjSheetSwipeReset();
   $('#sheetWrap').hidden=false;
