@@ -201,6 +201,61 @@
   --shadow:0 6px 18px rgba(90,78,30,.11);
   --shadow-lg:0 18px 48px rgba(70,60,20,.20);
 }
+/* 비비드 — 화이트 바탕 · 블랙 라인 · 라임 #DAF22C · 오렌지 #F75D17 */
+[data-theme="vivid"]{
+  --bg:#FFFFFF; --paper:#FFFFFF; --panel:#FFFFFF; --panel-hover:#F3F4EE;
+  --ink:#111111; --ink-2:#333333; --muted:#666666;
+  --line:#111111; --line-soft:#DDDDD7;
+  --lime:#DAF22C; --orange:#F75D17; --on-orange:#FFFFFF;
+  --olive:#DAF22C; --olive-soft:#111111; --olive-wash:#F3F4EE;
+  --olive-deep:#C9E01E; --btn-olive-ink:#111111;
+  --accent-text:#111111; --on-accent:#111111;
+  --accent2:#DAF22C; --on-accent2:#111111; --accent2-text:#111111;
+  --accent2-soft:#111111; --accent2-wash:#F3F4EE;
+  --pill-start-bg:#DAF22C; --pill-start-line:#111111; --pill-start-ink:#111111;
+  --pill-done-bg:#FFFFFF; --pill-done-line:#111111; --pill-done-ink:#111111;
+  --date-bg:#FFFFFF; --date-line:#111111; --date-ink:#111111;
+  --peach:#FFF0E8; --peach-line:#111111; --peach-edge:#111111; --peach-ink:#111111;
+  --review-bg:#F4FBC4; --review-edge:#111111; --review-ink:#111111;
+  --rose:#F3F4EE; --gray-card:#F3F4EE;
+  --star-on:#F75D17; --star-on-deep:#F75D17; --star-off:#D9D9D9; --star-num:#666666;
+  --topbar-bg:rgba(255,255,255,.94); --topbar-line:#111111;
+  --tabbar-bg:rgba(255,255,255,.97); --tabbar-line:#111111;
+  --seg-bg:transparent; --seg-ink:#333333;
+  --seg-active-bg:#FFFFFF; --seg-active-ink:#111111; --seg-shadow:none;
+  --chip-bg:#FFFFFF; --chip-line:#111111; --chip-ink:#111111;
+  --chip-active-bg:#F75D17; --chip-active-ink:#FFFFFF;
+  --field-bg:#FFFFFF; --field-line:#111111; --field-focus:#111111; --field-ring:rgba(17,17,17,.13);
+  --cal-ring:#F75D17; --cal-today-bg:#FFFFFF;
+  --tab-ico-bg:#DAF22C; --tab-ico-ink:#111111;
+  --btn-shadow:0 1px 0 rgba(17,17,17,.10); --btn-shadow-hover:0 3px 0 rgba(17,17,17,.12);
+  --shadow-sm:0 1px 2px rgba(17,17,17,.05);
+  --shadow:0 6px 18px rgba(17,17,17,.10);
+  --shadow-lg:0 18px 48px rgba(17,17,17,.16);
+}
+/* 비비드 — 버튼·배지·카드는 라임/오렌지 + 검정 1.5px 라인으로 */
+[data-theme="vivid"] .card-cta{background:#F75D17;color:#FFFFFF;border:1.5px solid #111111}
+[data-theme="vivid"] .card-cta:hover{background:#E0510B;color:#FFFFFF}
+[data-theme="vivid"] .card-cta.first{background:#DAF22C;color:#111111;border:1.5px solid #111111}
+[data-theme="vivid"] .card-cta.first:hover{background:#C9E01E;color:#111111}
+[data-theme="vivid"] .btn-add{background:#DAF22C;color:#111111;border:1.5px solid #111111;padding:8px 14px;box-shadow:0 1px 0 rgba(17,17,17,.10)}
+[data-theme="vivid"] .btn-add:hover{background:#C9E01E;box-shadow:0 3px 0 rgba(17,17,17,.12)}
+[data-theme="vivid"] .cal-count{background:#DAF22C;color:#111111;border:1.5px solid #111111;padding:4.5px 11px}
+[data-theme="vivid"] .cal-count i{background:#111111}
+[data-theme="vivid"] .book-card{border:1.5px solid #111111}
+[data-theme="vivid"] .sort-switch{background:#FFFFFF;border:1.5px solid #111111}
+[data-theme="vivid"] .sort-switch button.active{background:#111111;color:#FFFFFF;box-shadow:none}
+[data-theme="vivid"] .cal-cell.today{outline:2.5px solid #F75D17}
+[data-theme="vivid"] .cal-cell.today .cal-day{color:#F75D17}
+[data-theme="vivid"] .st-reading,[data-theme="vivid"] .st-done,[data-theme="vivid"] .st-paused{background:#F75D17;color:#FFFFFF;border:1.5px solid #111111}
+[data-theme="vivid"] .status-switch button.active{background:#F75D17;color:#FFFFFF}
+[data-theme="vivid"] .tag{border:1.5px solid #111111}
+[data-theme="vivid"] .chip{border:1.5px solid #111111}
+[data-theme="vivid"] .chip.active{border-color:#111111}
+[data-theme="vivid"] .topbar{border-bottom:1.5px solid #111111}
+[data-theme="vivid"] .tabbar{border-top:1.5px solid #111111}
+[data-theme="vivid"] .segmented{border-bottom:1.5px solid #111111}
+[data-theme="vivid"] .seg-btn::after{background:#F75D17}
 *,*::before,*::after{box-sizing:border-box}
 [hidden]{display:none !important}
 html{-webkit-text-size-adjust:100%;touch-action:manipulation}
@@ -853,7 +908,8 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 
 /* color theme picker */
 .theme-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-@media(min-width:560px){ .theme-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+@media(min-width:560px){ .theme-grid{grid-template-columns:repeat(5,minmax(0,1fr))} }
+@media(max-width:559px){ .theme-grid [data-theme-opt="vivid"]{grid-column:1 / -1} }
 .theme-card{display:flex;flex-direction:column;gap:8px;text-align:left;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:9px 10px 8px;transition:border-color .15s,background .15s,box-shadow .15s}
 .theme-card:hover{border-color:var(--olive-soft);background:var(--paper)}
 .theme-card .sw{display:flex;height:26px;border-radius:7px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(60,50,30,.1)}
@@ -1647,6 +1703,10 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
           <button type="button" class="theme-card" data-theme-opt="natural" role="radio" aria-checked="false">
             <span class="sw"><i style="background:#ffd885"></i><i style="background:#d1bf4e"></i><i style="background:#9999cc"></i></span>
             <span class="tn">내추럴<span class="ck">✓</span></span>
+          </button>
+          <button type="button" class="theme-card" data-theme-opt="vivid" role="radio" aria-checked="false">
+            <span class="sw"><i style="background:#ffffff"></i><i style="background:#daf22c"></i><i style="background:#f75d17"></i></span>
+            <span class="tn">비비드<span class="ck">✓</span></span>
           </button>
         </div>
       </div>
@@ -2523,12 +2583,12 @@ function fixFontPreset(p){
   return 'gothic';
 }
 /* ---- 컬러 테마 ---- */
-var COLOR_THEMES={default:{label:'기본'},earth:{label:'어스'},spring:{label:'스프링'},natural:{label:'내추럴'}};
+var COLOR_THEMES={default:{label:'기본'},earth:{label:'어스'},spring:{label:'스프링'},natural:{label:'내추럴'},vivid:{label:'비비드'}};
 function fixTheme(t){
   t=String(t||'');
   return Object.prototype.hasOwnProperty.call(COLOR_THEMES,t)?t:'default';
 }
-var THEME_COLORS={default:'#FAF8F3',earth:'#FFF6E1',spring:'#F7FBF5',natural:'#FFF6DE'};
+var THEME_COLORS={default:'#FAF8F3',earth:'#FFF6E1',spring:'#F7FBF5',natural:'#FFF6DE',vivid:'#FFFFFF'};
 function applyColorTheme(){
   var t=fixTheme(db.settings.colorTheme);
   if(t==='default') document.documentElement.removeAttribute('data-theme');
