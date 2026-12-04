@@ -585,22 +585,25 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .date-row .mini-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:12px;font-weight:800;color:var(--accent-text);letter-spacing:-.02em}
 .date-row .mini-btn:hover{background:var(--olive-wash)}
 /* 기록 폼 — 날짜와 쪽수를 한 줄에 나란히 */
-.entry-meta-row{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px}
+.entry-meta-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px}
 .entry-meta-row>.field{margin-bottom:0;min-width:0}
 .entry-meta-row .date-row{gap:5px}
-.entry-meta-row .date-row input[type="date"]{height:38px;min-height:38px;max-height:38px;padding:0 7px;font-size:12.5px;letter-spacing:-.03em}
+.entry-meta-row .date-row input.date-input[type="date"]{height:38px;min-height:38px;max-height:38px;padding:0 9px;letter-spacing:-.03em}
 .entry-meta-row .date-row .mini-btn{height:38px;padding:0 9px;font-size:11.5px;letter-spacing:-.03em}
 .entry-meta-row .page-row{gap:4px;row-gap:6px}
 .entry-meta-row .page-row input[type="number"]{width:54px;flex:0 1 54px;min-width:0;height:38px;padding:0 4px;font-size:13px}
 .entry-meta-row .page-unit{font-size:11.5px}
 .entry-meta-row .range-btn{padding:4px 7px;font-size:10px;line-height:1.45}
 .entry-meta-row .page-end{gap:4px;flex-wrap:nowrap}
-.entry-meta-row .entry-error{margin-top:5px;font-size:10.5px;line-height:1.5;letter-spacing:-.02em}
+.entry-meta-row .entry-error{grid-column:1/-1;margin:0;font-size:10.5px;line-height:1.5;letter-spacing:-.02em}
+@media(max-width:520px){
+  .entry-meta-row .date-row input.date-input[type="date"]::-webkit-calendar-picker-indicator{display:none}
+}
 @media(max-width:360px){
   .entry-meta-row{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .entry-meta-row .date-row{gap:4px}
-  .entry-meta-row .date-row input[type="date"]{padding:0 5px;font-size:11.5px}
-  .entry-meta-row .date-row .mini-btn{padding:0 7px;font-size:11px}
+  .entry-meta-row .date-row input.date-input[type="date"]{padding:0 4px;font-size:12px}
+  .entry-meta-row .date-row .mini-btn{padding:0 5px;font-size:10.5px}
   .entry-meta-row .page-row input[type="number"]{width:46px;flex:0 1 46px}
   .entry-meta-row .range-btn{padding:4px 6px;font-size:9.5px}
 }
@@ -1457,8 +1460,8 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
                     <span class="page-unit">쪽</span>
                   </span>
                 </div>
-                <p class="entry-error" id="eError" hidden>끝 쪽은 시작 쪽과 같거나 커야 해요</p>
               </div>
+              <p class="entry-error" id="eError" hidden>끝 쪽은 시작 쪽과 같거나 커야 해요</p>
             </div>
             <div class="field">
               <label for="eQuote">인용문</label>
@@ -1593,8 +1596,8 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
                 <span class="page-unit">쪽</span>
               </span>
             </div>
-            <p class="entry-error" id="mError" hidden>끝 쪽은 시작 쪽과 같거나 커야 해요</p>
           </div>
+          <p class="entry-error" id="mError" hidden>끝 쪽은 시작 쪽과 같거나 커야 해요</p>
         </div>
         <div class="field">
           <label for="mQuote">인용문</label>
