@@ -585,22 +585,26 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .date-row .mini-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:12px;font-weight:800;color:var(--accent-text);letter-spacing:-.02em}
 .date-row .mini-btn:hover{background:var(--olive-wash)}
 /* 기록 폼 — 날짜와 쪽수를 한 줄에 나란히 */
-.entry-meta-row{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px}
+.entry-meta-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px}
 .entry-meta-row>.field{margin-bottom:0;min-width:0}
 .entry-meta-row .date-row{gap:5px}
 .entry-meta-row .date-row input.date-input[type="date"]{height:38px;min-height:38px;max-height:38px;padding:0 9px;letter-spacing:-.03em}
 .entry-meta-row .date-row .mini-btn{height:38px;padding:0 9px;font-size:11.5px;letter-spacing:-.03em}
 .entry-meta-row .page-row{gap:3px;row-gap:6px}
-.entry-meta-row .page-row input[type="number"]{width:44px;flex:0 1 44px;min-width:0;height:38px;padding:0 3px;font-size:13px}
+.entry-meta-row .page-row input[type="number"]{width:54px;flex:0 1 54px;min-width:0;height:38px;padding:0 3px;font-size:13px}
 .entry-meta-row .page-unit{font-size:11.5px}
 .entry-meta-row .range-btn{padding:4px 6px;font-size:10px;line-height:1.45}
 .entry-meta-row .page-end{gap:3px;flex-wrap:nowrap}
 .entry-meta-row .entry-error{grid-column:1/-1;margin:0;font-size:10.5px;line-height:1.5;letter-spacing:-.02em}
+/* 좁은 화면에서는 날짜 칸이 좁아 달력 아이콘이 반쯤 잘리므로 아이콘을 감춥니다(칸을 누르면 달력이 열립니다). */
+@media(max-width:520px){
+  .entry-meta-row .date-row input.date-input[type="date"]::-webkit-calendar-picker-indicator{display:none !important}
+}
 @media(max-width:360px){
-  .entry-meta-row{gap:6px;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr)}
+  .entry-meta-row{gap:6px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .entry-meta-row .date-row{gap:4px}
   .entry-meta-row .date-row .mini-btn{padding:0 6px;font-size:10.5px}
-  .entry-meta-row .page-row input[type="number"]{width:40px;flex:0 1 40px}
+  .entry-meta-row .page-row input[type="number"]{width:46px;flex:0 1 46px}
   .entry-meta-row .range-btn{padding:4px 5px;font-size:9.5px}
 }
 .entry-actions .btn{padding:7px 13px;font-size:12px}
