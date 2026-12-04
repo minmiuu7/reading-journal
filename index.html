@@ -1117,7 +1117,8 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
   transition:background .13s,transform .07s;-webkit-tap-highlight-color:transparent}
 .tsb-close:active{transform:scale(.9);background:var(--panel-hover)}
 .tsb-panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:11px 12px 13px;
-  box-shadow:0 14px 32px rgba(50,42,26,.17),0 2px 6px rgba(50,42,26,.07);overflow-y:auto;-webkit-overflow-scrolling:touch}
+  box-shadow:0 14px 32px rgba(50,42,26,.17),0 2px 6px rgba(50,42,26,.07);overflow-y:auto;-webkit-overflow-scrolling:touch;
+  overscroll-behavior:contain;touch-action:pan-y}
 .tsb-panel[hidden]{display:none}
 .tsb-sec{margin-top:11px}
 .tsb-sec:first-child{margin-top:0}
@@ -5353,6 +5354,11 @@ function tsbLayout(){
   d.style.width=Math.round(maxW)+'px';
   d.style.bottom=Math.round(bottom)+'px';
   d.style.paddingBottom=(bottom>1)?'8px':'calc(env(safe-area-inset-bottom,0px) + 8px)';
+  /* 키보드가 내려가거나 화면이 바뀌면 색상 패널 높이도 다시 계산한다 */
+  if(tsb.panel){
+    var pp=tsbPanelEl();
+    if(pp){ var mh=tsbPanelMaxH()+'px'; if(pp.style.maxHeight!==mh) pp.style.maxHeight=mh; }
+  }
   tsbPadAdjust();
   tsbFade();
   kbChipLayout();
@@ -5512,8 +5518,7 @@ function tsbSetPanel(open,silent){
   p.hidden=!want;
   tsb.panel=want;
   if(want){
-    var v=tsbVv();
-    p.style.maxHeight=Math.max(148,Math.min(300,Math.round(v.h*0.45)))+'px';
+    p.style.maxHeight=tsbPanelMaxH()+'px';
     tsbRenderColors();
   }
   var c=tsbBarEl() && tsbBarEl().querySelector('[data-act="color"]');
@@ -5523,6 +5528,20 @@ function tsbSetPanel(open,silent){
   if(want && tsb.open){
     requestAnimationFrame(function(){ tsbLayout(); tsbEnsureSelectionVisible(); });
   }
+}
+/* 색상 패널의 높이 한계.
+   키보드가 올라와 있으면 화면의 45%(최대 300px)만, 내려가 있으면 넉넉히 최대 340px까지.
+   다만 바·패널 전체가 붙박이 머리(tsbTopGuard)나 화면 위로 넘어가지 않게 남은 자리에서 줄인다. */
+function tsbPanelMaxH(){
+  var v=tsbVv();
+  var want=v.kbd?Math.min(300,Math.round(v.h*0.45)):Math.min(340,Math.round(v.h*0.44));
+  var d=tsbEl(), bar=tsbBarEl();
+  if(!d || d.hidden || !bar || !bar.getBoundingClientRect().height) return Math.max(120,want);
+  var barH=bar.getBoundingClientRect().height;
+  /* 바닥은 화면에 고정돼 있어 패널 높이가 변해도 움직이지 않는다(위쪽에서 재면 흔들린다) */
+  var dockBottom=d.getBoundingClientRect().bottom-8;
+  var room=dockBottom-tsbTopGuard()-barH-16;
+  return Math.max(120,Math.round(Math.min(want,room)));
 }
 function tsbScrollParent(el){
   var n=el&&el.parentElement;
@@ -6184,6 +6203,9 @@ function tsbSchedule(delay){
       var sel=window.getSelection();
       var outside=!!(sel && sel.rangeCount && !sel.isCollapsed && !richEditorOf(sel.getRangeAt(0).startContainer));
       if(!outside && Date.now()<tsb.hold) return;
+      /* 색상 패널을 연 서식 전용 모드: 고른 범위(tsb.range)가 남아 있으면 바를 유지한다.
+         (키보드를 내리면 브라우저가 화면 선택을 접기도 한다) */
+      if(!outside && tsb.panel && kbMode.off && tsb.range && tsb.ed && tsb.ed.isConnected) return;
       hideTextBar();
       return;
     }
@@ -6436,10 +6458,12 @@ function initRichEditors(){
   if(!d) return;
   if(d.dataset.bound==='1') return;
   d.dataset.bound='1';
-  /* 바를 누르는 동안에는 선택이 풀리지 않게 (버튼에서만 기본 동작을 막는다) */
+  /* 바를 누르는 동안에는 선택이 풀리지 않게 (바 버튼에서만 기본 동작을 막는다).
+     색상 패널(#tsbPanel) 안의 색 카드·칩은 막지 않는다 — 막으면 iOS 사파리가 패널 안
+     터치 스크롤을 취소하고 뒤쪽 시트로 터치를 넘겨 버린다. */
   d.addEventListener('pointerdown',function(e){
     tsb.hold=Date.now()+1000;
-    if(e.target.closest && e.target.closest('button')) e.preventDefault();
+    if(e.target.closest && e.target.closest('#tsbBar button')) e.preventDefault();
   },{passive:false});
   d.addEventListener('mousedown',function(e){
     tsb.hold=Date.now()+1000;
@@ -6460,7 +6484,23 @@ function initRichEditors(){
     var act=b.dataset.act;
     if(act==='close'){ tsbDismiss(); return; }
     if(act==='kb'){ kbSetOff(!kbMode.off, tsb.ed); return; }
-    if(act==='color'){ tsbSetPanel(!tsb.panel); return; }
+    if(act==='color'){
+      /* 노션 흐름: 색상 패널을 열 때는 키보드를 내려 서식 전용 모드로 바꾼다.
+         이미 내려가 있으면 그대로 두고 패널만 열고 닫는다. */
+      var opening=!tsb.panel;
+      if(opening && !kbMode.off && (tsb.ed||kbActiveEd())){
+        var keep=tsb.range?tsb.range.cloneRange():null;
+        kbSetOff(true, tsb.ed||kbActiveEd());
+        /* 키보드를 내려도 고른 글자 범위는 그대로 남겨 색을 입힐 수 있게 한다 */
+        if(keep && tsb.ed && tsb.ed.contains(keep.startContainer)){
+          tsb.range=keep;
+          try{ kbMode.range=keep.cloneRange(); }catch(e){}
+          try{ var sK=window.getSelection(); sK.removeAllRanges(); sK.addRange(keep); }catch(e){}
+        }
+      }
+      tsbSetPanel(opening);
+      return;
+    }
     if(act==='bg'||act==='fg'){ tsbApplyColor(act,b.dataset.val||''); return; }
     if(act==='clear'){ tsbClearFormat(); return; }
     tsbApplyCmd(act);
