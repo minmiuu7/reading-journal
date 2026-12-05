@@ -584,46 +584,50 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .date-row input[type="date"]:focus{border-color:var(--field-focus);box-shadow:0 0 0 3px var(--field-ring);outline:none}
 .date-row .mini-btn{flex:0 0 auto;height:38px;padding:0 13px;border-radius:10px;border:1px solid var(--line);background:var(--paper);font-family:inherit;font-size:12px;font-weight:800;color:var(--accent-text);letter-spacing:-.02em}
 .date-row .mini-btn:hover{background:var(--olive-wash)}
-/* 기록 폼 — 날짜와 쪽수를 한 줄에 나란히 */
-.entry-meta-row{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px;max-width:560px}
+/* 기록 폼 — 날짜와 쪽수를 한 줄에 나란히 (날짜 칸은 내용만큼, 쪽수 칸이 남는 폭을 씁니다) */
+.entry-meta-row{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:8px;align-items:start;margin-bottom:10px;max-width:560px}
 .entry-meta-row>.field{margin-bottom:0;min-width:0}
-.entry-meta-row .date-row{gap:5px}
-.entry-meta-row .date-row input.date-input[type="date"]{height:38px;min-height:38px;max-height:38px;padding:0 9px;letter-spacing:-.03em}
-.entry-meta-row .date-row .mini-btn{height:38px;padding:0 9px;font-size:11.5px;letter-spacing:-.03em}
+.entry-meta-row .date-row{gap:0}
+/* 날짜 칸 왼쪽 안쪽에 달력 아이콘 — 글자와 겹치지 않게 왼쪽 여백을 비웁니다 */
+.entry-meta-row .date-row input.date-input[type="date"]{height:38px;min-height:38px;max-height:38px;padding:0 9px 0 30px;letter-spacing:-.03em;
+  background-color:var(--field-bg);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23A29C8E' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.6' y='5' width='16.8' height='15.4' rx='2.6'/%3E%3Cpath d='M8 3.2v3.5M16 3.2v3.5M3.6 9.8h16.8'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:10px 50%;background-size:14px 14px}
+[data-theme="vivid"] .entry-meta-row .date-row input.date-input[type="date"]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23111111' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.6' y='5' width='16.8' height='15.4' rx='2.6'/%3E%3Cpath d='M8 3.2v3.5M16 3.2v3.5M3.6 9.8h16.8'/%3E%3C/svg%3E")}
 .entry-meta-row .page-row{gap:3px;row-gap:6px}
 .entry-meta-row .page-row input[type="number"]{width:54px;flex:0 1 54px;min-width:0;height:38px;padding:0 3px;font-size:13px}
 .entry-meta-row .page-unit{font-size:11.5px}
-.entry-meta-row .range-btn{padding:4px 6px;font-size:10px;line-height:1.45}
+/* 날짜 칸·쪽수 칸과 같은 높이 38px · 테두리 · 모서리 10px */
+.entry-meta-row .range-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:38px;min-height:38px;padding:0 8px;font-size:10.5px;font-weight:700;line-height:1.2;border:1px solid var(--field-line);border-radius:10px;background:var(--gray-card);color:var(--ink-2);letter-spacing:-.02em}
 .entry-meta-row .page-end{gap:3px;flex-wrap:nowrap}
 .entry-meta-row .entry-error{grid-column:1/-1;margin:0;font-size:10.5px;line-height:1.5;letter-spacing:-.02em}
-/* 좁은 화면에서는 날짜 칸이 좁아 달력 아이콘이 반쯤 잘리므로 아이콘을 감춥니다(칸을 누르면 달력이 열립니다). */
+/* 좁은 화면에서는 날짜 칸이 좁아 브라우저 기본 달력 아이콘이 반쯤 잘리므로 감춥니다(칸을 누르면 달력이 열립니다). 왼쪽의 달력 아이콘은 그대로 둡니다. */
 @media(max-width:520px){
   .entry-meta-row .date-row input.date-input[type="date"]::-webkit-calendar-picker-indicator{display:none !important}
 }
 @media(max-width:360px){
-  .entry-meta-row{gap:6px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
-  .entry-meta-row .date-row{gap:4px}
-  .entry-meta-row .date-row input.date-input[type="date"]{padding:0 6px}
-  .entry-meta-row .date-row .mini-btn{padding:0 5px;font-size:10.5px}
+  .entry-meta-row{gap:7px;grid-template-columns:minmax(0,134px) minmax(0,1fr)}
+  .entry-meta-row .date-row input.date-input[type="date"]{padding:0 6px 0 26px;font-size:12.5px;background-position:8px 50%;background-size:13px 13px}
   .entry-meta-row .page-row{gap:2px}
   .entry-meta-row .page-row input[type="number"]{width:46px;flex:0 1 46px}
-  .entry-meta-row .range-btn{padding:4px 5px;font-size:9.5px}
+  .entry-meta-row .range-btn{padding:0 6px;font-size:9.5px}
 }
 .entry-actions .btn{padding:7px 13px;font-size:12px}
 .entry-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;scroll-margin-top:12px}
 .entry{border:1px solid var(--line-soft);background:var(--panel);border-radius:12px;padding:9px 12px 10px;outline:none;scroll-margin:90px;transition:box-shadow .18s,border-color .18s}
 .entry:focus-visible,.entry.flash{box-shadow:0 0 0 3px var(--field-ring);border-color:var(--olive-soft)}
 .entry-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.entry-meta{display:flex;align-items:center;gap:7px;min-width:0}
 .entry-date{font-size:10.5px;font-weight:800;color:#A29C8E;letter-spacing:.02em}
+/* 날짜 옆 쪽수 — 테마 포인트 컬러 배지 */
+.entry-pagebadge{flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--accent-text);background:var(--olive-wash);border:1px solid var(--olive-soft);border-radius:999px;padding:1px 7px;line-height:1.5;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+[data-theme="vivid"] .entry-pagebadge{background:#DAF22C;border-color:#111111;color:#111111}
 .entry-btns{display:flex;gap:2px}
 .entry-btns button{font-size:10.5px;font-weight:700;color:#9C968A;padding:2px 7px;border-radius:999px;letter-spacing:-.01em}
 .entry-btns button:hover{background:var(--panel-hover);color:var(--ink-2)}
 .entry-quote{margin:0;padding:8px 11px;background:var(--nc-quote-bg,var(--peach));border:1px solid var(--nc-quote-edge,var(--peach-edge));border-radius:9px;font-size:13.5px;line-height:1.7;color:var(--nc-quote-ink,var(--peach-ink));letter-spacing:-.02em;display:flex;flex-direction:column;gap:5px}
 .entry-quote .eq-text{white-space:pre-wrap;overflow-wrap:anywhere}
-.entry-quote .eq-page{align-self:flex-end;font-size:10.5px;font-weight:800;color:var(--nc-quote-ink,var(--peach-ink));opacity:.72;letter-spacing:-.01em;line-height:1.2}
-.entry-page{margin:3px 0 0;padding-left:2px;font-size:10.5px;font-weight:800;color:var(--accent-text);letter-spacing:-.01em}
 .entry-thought{position:relative;margin:8px 0 0;font-size:13px;line-height:1.7;color:var(--ink-2);letter-spacing:-.02em;white-space:pre-wrap;overflow-wrap:anywhere}
-.entry-page+.entry-thought{margin-top:5px}
 /* 인용문 아래의 내 생각은 하위 메모처럼 ↳와 들여쓰기 */
 .entry-quote+.entry-thought{margin-top:7px;padding-left:16px}
 .entry-quote+.entry-thought::before{content:"↳";position:absolute;left:0;top:0;font-size:10.5px;line-height:2.1;color:#B9B2A2}
@@ -1474,7 +1478,6 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
                 <label for="eDate">작성 날짜</label>
                 <div class="date-row">
                   <input id="eDate" type="date" class="date-input" aria-label="기록 작성 날짜">
-                  <button type="button" class="mini-btn" data-date-today="eDate">오늘</button>
                 </div>
               </div>
               <div class="field">
@@ -1619,7 +1622,6 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
             <label for="mDate">기록 날짜</label>
             <div class="date-row">
               <input id="mDate" type="date" class="date-input" aria-label="첫 기록 작성 날짜">
-              <button type="button" class="mini-btn" data-date-today="mDate">오늘</button>
             </div>
           </div>
           <div class="field">
@@ -6832,17 +6834,15 @@ function applyMd(action){
 /* ---------------- 인용·쪽수·내 생각 기록 ---------------- */
 function entryCardHtml(e){
   var pages=pageLabel(e.pageStart,e.pageEnd);
-  /* 인용문이 있으면 쪽수는 인용 박스 안쪽 하단 오른편에 함께 묶고, 인용문이 없으면 내 생각 위에 둡니다. */
+  /* 쪽수는 인용문 박스 안이 아니라 카드 상단 날짜 옆에 포인트 컬러 배지로 둡니다. */
   var bodyHtml='';
   if(e.quote){
-    bodyHtml='<blockquote class="entry-quote"><span class="eq-text">'+richClean(e.quote)+'</span>'
-      +(pages?'<span class="eq-page">'+esc(pages)+'</span>':'')+'</blockquote>';
-  }else if(pages){
-    bodyHtml='<p class="entry-page">'+esc(pages)+'</p>';
+    bodyHtml='<blockquote class="entry-quote"><span class="eq-text">'+richClean(e.quote)+'</span></blockquote>';
   }
   if(e.thought) bodyHtml+='<p class="entry-thought">'+richClean(e.thought)+'</p>';
   return '<article class="entry" data-entry-id="'+esc(e.id)+'" tabindex="-1" aria-label="'+esc(fmtDate(e.date))+' 기록">'
-    +'<div class="entry-top"><span class="entry-date">'+esc(fmtDate(e.date))+'</span>'
+    +'<div class="entry-top"><span class="entry-meta"><span class="entry-date">'+esc(fmtDate(e.date))+'</span>'
+    +(pages?'<span class="entry-pagebadge">'+esc(pages)+'</span>':'')+'</span>'
     +'<span class="entry-btns"><button type="button" data-edit="'+esc(e.id)+'" aria-label="이 기록 수정">수정</button>'
     +'<button type="button" data-del="'+esc(e.id)+'" aria-label="이 기록 삭제">삭제</button></span></div>'
     +bodyHtml
@@ -7883,15 +7883,6 @@ $('#notesList').addEventListener('click',function(e){
   }
   var day=e.target.closest('.day-row');
   if(day){ var bid=day.dataset.id; closeModal('notesModal'); openDetail(bid,true); }
-});
-
-/* 기록 날짜 '오늘' 버튼 */
-$$('[data-date-today]').forEach(function(btn){
-  btn.addEventListener('click',function(e){
-    e.preventDefault();
-    var el=$('#'+btn.dataset.dateToday);
-    if(el){ el.value=todayISO(); try{ el.focus(); }catch(_){} }
-  });
 });
 
 /* sheet */
