@@ -610,7 +610,7 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
   .entry-meta-row .range-btn{padding:4px 5px;font-size:9.5px}
 }
 .entry-actions .btn{padding:7px 13px;font-size:12px}
-.entry-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.entry-list{display:flex;flex-direction:column;gap:8px;margin-top:10px;scroll-margin-top:12px}
 .entry{border:1px solid var(--line-soft);background:var(--panel);border-radius:12px;padding:9px 12px 10px;outline:none;scroll-margin:90px;transition:box-shadow .18s,border-color .18s}
 .entry:focus-visible,.entry.flash{box-shadow:0 0 0 3px var(--field-ring);border-color:var(--olive-soft)}
 .entry-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
@@ -629,6 +629,26 @@ body.kbd-focus .book-card:focus-visible{outline:2.5px solid var(--field-focus);o
 .entry-quote+.entry-thought::before{content:"↳";position:absolute;left:0;top:0;font-size:10.5px;line-height:2.1;color:#B9B2A2}
 .entry-empty{margin:10px 0 0;font-size:11.5px;color:#ADA697;letter-spacing:-.01em;line-height:1.6}
 .entry-empty[hidden]{display:none}
+/* 기록 정렬 토글 — 서재 정렬 스위치와 같은 모양, 기록 카드 안에서 조금 작게 */
+.entries-bar{display:flex;justify-content:flex-end;margin-top:9px}
+.entries-bar[hidden]{display:none}
+.entry-sort{height:27px;padding:2px}
+.entry-sort button{padding:0 9px;font-size:10.5px}
+/* 기록 페이지네이션 — ◀ ● ○ ○ ▶ */
+.entry-pager{display:flex;align-items:center;justify-content:center;gap:1px;margin-top:12px;flex-wrap:wrap}
+.entry-pager[hidden]{display:none}
+.ep-arrow{display:inline-flex;align-items:center;justify-content:center;width:30px;height:28px;border-radius:50%;color:var(--ink-2);transition:background .15s,color .15s}
+.ep-arrow .ep-tri{font-size:8.5px;line-height:1;letter-spacing:0}
+.ep-arrow:hover:not(:disabled){background:var(--panel-hover)}
+.ep-arrow:disabled{color:#D3CCBC;cursor:default}
+.ep-dots{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0}
+.ep-dot{display:inline-flex;align-items:center;justify-content:center;width:22px;height:28px;border-radius:50%;transition:background .15s}
+.ep-dot::before{content:"";width:7px;height:7px;box-sizing:border-box;border:1.5px solid #C6BFAD;border-radius:50%;transition:background .15s,border-color .15s,transform .15s}
+.ep-dot:hover::before{border-color:var(--ink-2)}
+.ep-dot.active::before{background:var(--olive);border-color:var(--olive);transform:scale(1.16)}
+/* 수정·작성 폼의 인용문·내 생각은 길이에 상관없이 잘리지 않고 전체가 펼쳐진다 */
+#entryForm{scroll-margin-top:10px}
+#entryForm .re-box{height:auto;max-height:none;overflow:visible}
 
 /* 캘린더 기록 점 */
 /* 기록 점 — 왼쪽 위(날짜 숫자와 대칭)에 형광 라임, 흰 칸·어두운 표지 모두에서 또렷하게 */
@@ -1441,6 +1461,12 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
             <h4 id="entriesTitle">인용 · 쪽수 · 내 생각 <span id="entryCount"></span></h4>
             <button class="btn btn-olive" id="btnNewEntry" type="button">+ 기록 쓰기</button>
           </div>
+          <div class="entries-bar" id="entryBar" hidden>
+            <div class="sort-switch entry-sort" id="entrySortSwitch" role="group" aria-label="기록 정렬 방식">
+              <button type="button" data-dir="desc" aria-pressed="false" aria-label="최신 기록부터 보기">최신순</button>
+              <button type="button" data-dir="asc" aria-pressed="true" aria-label="오래된 기록부터 보기">오래된순</button>
+            </div>
+          </div>
           <div class="entry-form" id="entryForm" hidden>
             <p class="entry-form-note" id="entryFormNote" hidden></p>
             <div class="entry-meta-row">
@@ -1480,6 +1506,15 @@ input.date-input[type="date"],.date-row input[type="date"],.field input[type="da
             </div>
           </div>
           <div class="entry-list" id="entryList"></div>
+          <nav class="entry-pager" id="entryPager" aria-label="기록 페이지 이동" hidden>
+            <button type="button" class="ep-arrow" id="entryPrev" aria-label="이전 기록 페이지">
+              <span class="ep-tri" aria-hidden="true">◀</span>
+            </button>
+            <div class="ep-dots" id="entryDots"></div>
+            <button type="button" class="ep-arrow" id="entryNext" aria-label="다음 기록 페이지">
+              <span class="ep-tri" aria-hidden="true">▶</span>
+            </button>
+          </nav>
           <p class="entry-empty" id="entryEmpty">아직 인용이나 메모를 남기지 않았어요. 인용문만, 내 생각만 적어도 괜찮아요.</p>
         </section>
 
@@ -2432,6 +2467,24 @@ function entrySort(a,b){
   return (Number(a.createdAt)||0)-(Number(b.createdAt)||0);
 }
 function bookEntries(b){ return (b&&Array.isArray(b.entries))?b.entries:[]; }
+/* 기록 목록 — 한 페이지 5개, 날짜 정렬 방향은 ui.entrySortDir(기본: 오래된순 = 기존 순서) */
+var ENTRIES_PER_PAGE=5;
+function entrySortDirName(){ return ui.entrySortDir==='desc'?'desc':'asc'; }
+function entryCompare(a,b){
+  var da=String((a&&a.date)||''), db2=String((b&&b.date)||'');
+  if(da!==db2) return da<db2?-1:1;
+  var ca=Number(a&&a.createdAt)||0, cb=Number(b&&b.createdAt)||0;
+  if(ca!==cb) return ca<cb?-1:1;
+  var ua=Number(a&&a.updatedAt)||0, ub=Number(b&&b.updatedAt)||0;
+  return ua<ub?-1:(ua>ub?1:0);
+}
+function sortedEntries(b){
+  var list=bookEntries(b).slice();
+  if(entrySortDirName()==='desc') list.sort(function(x,y){ return entryCompare(y,x); });
+  else list.sort(entryCompare);
+  return list;
+}
+function entryPageCount(n){ return (n&&n>0)?Math.ceil(n/ENTRIES_PER_PAGE):1; }
 function lastEntryOf(b){
   var list=bookEntries(b).slice().sort(entrySort);
   return list.length?list[list.length-1]:null;
@@ -3243,7 +3296,7 @@ function saveDB(opts){
 var db=loadDB();
 
 /* ---------------- ui state ---------------- */
-var ui={status:'all',cat:'all',mode:'edit',currentId:null,saving:null,results:[],editingId:null,cover:'',formStatus:'reading',formRating:0,view:'home',calYear:0,calMonth:0,calFocus:'',calMonthSet:false,catAutoValue:'',libQuery:'',entryEditing:null,focusReturn:null,filledId:null};
+var ui={status:'all',cat:'all',mode:'edit',currentId:null,saving:null,results:[],editingId:null,cover:'',formStatus:'reading',formRating:0,view:'home',calYear:0,calMonth:0,calFocus:'',calMonthSet:false,catAutoValue:'',libQuery:'',entryEditing:null,entryPage:1,entrySortDir:'asc',focusReturn:null,filledId:null};
 ui.calYear=new Date().getFullYear();
 ui.calMonth=new Date().getMonth();
 
@@ -4542,7 +4595,7 @@ function fillDetail(b){
   $$('#statusSwitch button').forEach(function(btn){ btn.classList.toggle('active',btn.dataset.status===b.status) });
   paintRating('#dRating','#dRatingStars','#dRatingNum',b.rating);
 
-  if(ui.filledId!==b.id){ ui.filledId=b.id; closeEntryForm(); }
+  if(ui.filledId!==b.id){ ui.filledId=b.id; ui.entryPage=1; closeEntryForm(); }
   renderEntryList(b);
 
   var reason=$('#dReason');
@@ -6796,15 +6849,66 @@ function entryCardHtml(e){
     +'</article>';
 }
 function renderEntryList(b){
-  var list=bookEntries(b).slice().sort(entrySort);
+  var list=sortedEntries(b);
+  var pages=entryPageCount(list.length);
+  var page=Math.min(Math.max(1,parseInt(ui.entryPage,10)||1),pages);
+  ui.entryPage=page;
+  var start=(page-1)*ENTRIES_PER_PAGE;
+  var view=list.slice(start,start+ENTRIES_PER_PAGE);
   var box=$('#entryList');
-  if(box) box.innerHTML=list.map(entryCardHtml).join('');
+  if(box) box.innerHTML=view.map(entryCardHtml).join('');
   var cnt=$('#entryCount');
   if(cnt) cnt.textContent=list.length?('· '+list.length+'개'):'';
   var empty=$('#entryEmpty');
   if(empty) empty.hidden=list.length>0;
   var btn=$('#btnNewEntry');
   if(btn) btn.hidden=!$('#entryForm').hidden;
+  /* 정렬할 게 없으면 정렬 토글은 감춘다 */
+  var bar=$('#entryBar');
+  if(bar) bar.hidden=list.length<2;
+  renderEntrySortUI();
+  renderEntryPager(page,pages);
+}
+function renderEntrySortUI(){
+  var dir=entrySortDirName();
+  $$('#entrySortSwitch button').forEach(function(btn){
+    var on=btn.dataset.dir===dir;
+    btn.classList.toggle('active',on);
+    btn.setAttribute('aria-pressed',on?'true':'false');
+  });
+}
+function renderEntryPager(page,pages){
+  var nav=$('#entryPager');
+  if(!nav) return;
+  nav.hidden=pages<=1;
+  if(pages<=1) return;
+  var prev=$('#entryPrev'), next=$('#entryNext');
+  if(prev){ prev.disabled=page<=1; prev.setAttribute('aria-disabled',page<=1?'true':'false'); }
+  if(next){ next.disabled=page>=pages; next.setAttribute('aria-disabled',page>=pages?'true':'false'); }
+  var dots=$('#entryDots');
+  if(!dots) return;
+  var html='';
+  for(var i=1;i<=pages;i++){
+    var cur=(i===page);
+    html+='<button type="button" class="ep-dot'+(cur?' active':'')+'" data-page="'+i+'"'
+      +' aria-label="'+i+'페이지'+(cur?' · 지금 보는 중':'')+'"'+(cur?' aria-current="page"':'')+'></button>';
+  }
+  dots.innerHTML=html;
+}
+function scrollEntryPageIntoView(){
+  var list=$('#entryList');
+  if(!list || !list.scrollIntoView) return;
+  try{ list.scrollIntoView({block:'start',behavior:'smooth'}); }catch(e){ try{ list.scrollIntoView(); }catch(_){} }
+}
+function goEntryPage(p){
+  var b=curBook();
+  if(!b) return;
+  var pages=entryPageCount(bookEntries(b).length);
+  var next=Math.min(Math.max(1,parseInt(p,10)||1),pages);
+  if(next===(parseInt(ui.entryPage,10)||1)) return;
+  ui.entryPage=next;
+  renderEntryList(b);
+  scrollEntryPageIntoView();
 }
 function setPageRange(wrapSel,btnSel,on){
   var wrap=$(wrapSel), btn=$(btnSel);
@@ -6848,9 +6952,9 @@ function openEntryComposer(){
   $('#entryForm').hidden=false;
   $('#btnNewEntry').hidden=true;
   renderEntryList(curBook());
-  var card=$('#entriesCard');
-  if(card && card.scrollIntoView){ try{ card.scrollIntoView({block:'center'}); }catch(e){} }
-  setTimeout(function(){ var q=$('#eQuote'); if(q) q.focus(); },50);
+  var form=$('#entryForm');
+  if(form && form.scrollIntoView){ try{ form.scrollIntoView({block:'start'}); }catch(e){} }
+  setTimeout(function(){ var q=$('#eQuote'); if(q){ try{ q.focus({preventScroll:true}); }catch(e){ q.focus(); } } },50);
 }
 function closeEntryForm(){
   hideSelPop();
@@ -6876,11 +6980,21 @@ function startEditEntry(e){
   var note=$('#entryFormNote');
   if(note){ note.hidden=false; note.textContent='기록 수정 · 날짜도 바꿀 수 있어요.'; }
   var form=$('#entryForm');
-  if(form && form.scrollIntoView){ try{ form.scrollIntoView({block:'center'}); }catch(err){} }
-  setTimeout(function(){ var q=$('#eQuote'); if(q) q.focus(); },50);
+  if(form && form.scrollIntoView){ try{ form.scrollIntoView({block:'start'}); }catch(err){} }
+  setTimeout(function(){ var q=$('#eQuote'); if(q){ try{ q.focus({preventScroll:true}); }catch(e){ q.focus(); } } },50);
 }
 function focusEntryCard(id){
-  var el=document.querySelector('.entry[data-entry-id="'+String(id).replace(/["\\]/g,'')+'"]');
+  var sel='.entry[data-entry-id="'+String(id).replace(/["\\]/g,'')+'"]';
+  var el=document.querySelector(sel);
+  /* 다른 페이지에 있는 기록(검색·캘린더에서 바로 열기)이면 그 기록이 보이는 페이지로 먼저 넘깁니다. */
+  if(!el){
+    var b=curBook();
+    if(b){
+      var list=sortedEntries(b), at=-1;
+      for(var i=0;i<list.length;i++){ if(list[i].id===id){ at=i; break; } }
+      if(at>=0){ ui.entryPage=Math.floor(at/ENTRIES_PER_PAGE)+1; renderEntryList(b); el=document.querySelector(sel); }
+    }
+  }
   if(!el) return;
   try{ el.scrollIntoView({block:'center'}); }catch(e){}
   el.classList.add('flash');
@@ -6907,22 +7021,29 @@ function saveDetailEntry(){
   if(d.bad){ showEntryError('#e',true); var pe=$('#ePageEnd'); if(pe) pe.focus(); return; }
   showEntryError('#e',false);
   if(!d.quote && !d.thought){ toast('인용문이나 내 생각 중 하나는 적어 주세요.'); var q=$('#eQuote'); if(q) q.focus(); return; }
-  var now=Date.now(), wasEdit=!!ui.entryEditing;
+  var now=Date.now(), wasEdit=!!ui.entryEditing, savedId=wasEdit?ui.entryEditing:null;
   b.entries=bookEntries(b);
   if(wasEdit){
     var e=findEntry(b,ui.entryEditing);
     if(e){ e.date=d.date; e.quote=d.quote; e.thought=d.thought; e.pageStart=d.pageStart; e.pageEnd=d.pageEnd; e.updatedAt=now; }
   }else{
-    b.entries.push({id:'en_'+now.toString(36)+Math.random().toString(36).slice(2,6),date:d.date,createdAt:now,updatedAt:now,quote:d.quote,pageStart:d.pageStart,pageEnd:d.pageEnd,thought:d.thought});
+    var added={id:'en_'+now.toString(36)+Math.random().toString(36).slice(2,6),date:d.date,createdAt:now,updatedAt:now,quote:d.quote,pageStart:d.pageStart,pageEnd:d.pageEnd,thought:d.thought};
+    savedId=added.id;
+    b.entries.push(added);
   }
   b.updatedAt=now;
   b.entries.sort(entrySort);
   saveDB();
   closeEntryForm();
+  /* 방금 저장한 기록이 보이는 페이지로 이동해 바로 보이게 한다 */
+  var sorted=sortedEntries(b), at=-1;
+  for(var i=0;i<sorted.length;i++){ if(sorted[i].id===savedId){ at=i; break; } }
+  ui.entryPage=at>=0?(Math.floor(at/ENTRIES_PER_PAGE)+1):1;
   renderEntryList(b);
   var dl=$('#dDates'); if(dl) dl.innerHTML=datesLine(b);
   renderShelf();
   renderCalendar();
+  if(savedId){ setTimeout(function(){ focusEntryCard(savedId); },80); }
   toast(wasEdit?'기록을 고쳤어요.':'기록을 저장했어요.');
 }
 function deleteDetailEntry(id){
@@ -7815,6 +7936,26 @@ $('#entryList').addEventListener('click',function(e){
   if(ed){ startEditEntry(findEntry(b,ed.dataset.edit)); return; }
   var del=e.target.closest('[data-del]');
   if(del){ deleteDetailEntry(del.dataset.del); return; }
+});
+$('#entrySortSwitch').addEventListener('click',function(e){
+  var btn=e.target.closest('button[data-dir]');
+  if(!btn) return;
+  var dir=btn.dataset.dir==='desc'?'desc':'asc';
+  if(entrySortDirName()===dir){ renderEntrySortUI(); return; }
+  ui.entrySortDir=dir;
+  ui.entryPage=1;
+  renderEntryList(curBook());
+  scrollEntryPageIntoView();
+  toast(dir==='desc'?'최신 기록부터 보여드릴게요.':'오래된 기록부터 보여드릴게요.');
+});
+$('#entryPager').addEventListener('click',function(e){
+  var b=curBook();
+  if(!b) return;
+  var dot=e.target.closest('.ep-dot[data-page]');
+  if(dot){ goEntryPage(parseInt(dot.dataset.page,10)); return; }
+  var page=parseInt(ui.entryPage,10)||1;
+  if(e.target.closest('#entryPrev')){ goEntryPage(page-1); return; }
+  if(e.target.closest('#entryNext')){ goEntryPage(page+1); return; }
 });
 
 /* 별점 입력 — 상세 시트 */
