@@ -2398,22 +2398,30 @@ function bindRatingInput(boxSel,getValue,setValue){
 }
 
 /* ---------------- storage ---------------- */
+/* 처음 열었을 때 보여 주는 예시 책(bk_1·bk_2·bk_3)의 시각은 모두 ‘고정값’입니다.
+   Date.now() 기준으로 만들면, 새 기기·새 브라우저에서 처음 동기화할 때 예시 책이
+   사용자의 실제 기록보다 최신으로 판정돼 그 기록을 덮어쓰거나, 지운 책을 되살릴 수 있어요.
+   아래 값은 예시 내용의 날짜이며, 이 앱을 처음 만든 2026-11-27보다도 앞선 시각입니다. */
+function seedTs(iso){
+  var t=Date.parse(String(iso||'')+'T00:00:00Z');
+  return isFinite(t)?t:0;
+}
+var SEED_BOOK_IDS={bk_1:1,bk_2:1,bk_3:1};
 function seedDB(){
-  var now=Date.now(), day=86400000;
   return {version:2,deleted:{},fontUpdatedAt:0,settings:{aladinKey:'',kakaoKey:'',fontPreset:'gothic',fontScope:'all',customFontName:'',sort:'recent',colorTheme:'default',categoryColors:{},catUpdatedAt:0,noteColors:{},noteColorsUpdatedAt:0,customCategories:[],customCatsUpdatedAt:0,hiddenCategories:[],hiddenCatsUpdatedAt:0,categoryOrder:[],catOrderUpdatedAt:0},books:[
     {id:'bk_1',no:1,title:'아주 작은 습관의 힘',author:'제임스 클리어',publisher:'비즈니스북스',category:'마음·습관',status:'done',cover:'',rating:5,
-     startDate:'2026-10-03',finishedAt:'2026-11-02',createdAt:now-56*day,updatedAt:now-3*day,
+     startDate:'2026-10-03',finishedAt:'2026-11-02',createdAt:seedTs('2026-10-01'),updatedAt:seedTs('2026-11-02'),
      reason:'매일 1%씩 쌓이는 게 정말 되는지 내 생활로 확인해 보고 싶어서.',
-     entries:[{id:'en_seed_1',date:'2026-10-05',createdAt:now-54*day,updatedAt:now-54*day,quote:'정체성이 습관을 만든다. "나는 운동하는 사람이다"라고 말하는 순간 행동이 따라온다.',pageStart:38,pageEnd:39,thought:'목표를 매번 새로 세우는 대신, 이미 그런 사람이라고 먼저 말해 보기.'}],
+     entries:[{id:'en_seed_1',date:'2026-10-05',createdAt:seedTs('2026-10-05'),updatedAt:seedTs('2026-10-05'),quote:'정체성이 습관을 만든다. "나는 운동하는 사람이다"라고 말하는 순간 행동이 따라온다.',pageStart:38,pageEnd:39,thought:'목표를 매번 새로 세우는 대신, 이미 그런 사람이라고 먼저 말해 보기.'}],
      note:'# 1장 · 놀라운 변화의 힘\n\n> 매일 1%씩 나아진다면 1년 뒤에는 37배 성장한다. 습관은 복리의 이자와 같다.\n\n## 기억할 문장\n\n- 정체성이 습관을 만든다. "나는 운동하는 사람이다"라고 말하는 순간 행동이 따라온다.\n- 목표보다 **시스템**에 집중할 것.\n\n---\n\n## 실전해 볼 것 3\n\n- [x] 아침 물 한 잔을 습관으로 만들기\n- [x] 러닝화를 현관에 두기\n- [ ] 자기 전에 폰을 거실에 두기\n\n1. 습관을 2분짜리로 줄이기\n2. 기존 습관에 새 습관 붙이기\n3. 매주 토요일 한 번 점검하기'},
     {id:'bk_2',no:2,title:'도둑맞은 집중력',author:'요한 하리',publisher:'어크로스',category:'마음·습관',status:'reading',cover:'',rating:0,
-     startDate:'2026-11-20',finishedAt:'',createdAt:now-7*day,updatedAt:now-1*day,
+     startDate:'2026-11-20',finishedAt:'',createdAt:seedTs('2026-11-18'),updatedAt:seedTs('2026-11-25'),
      reason:'휴대폰을 내려놓고 책 읽는 시간을 되찾고 싶어서.',
-     entries:[{id:'en_seed_2',date:'2026-11-20',createdAt:now-7*day,updatedAt:now-7*day,quote:'집중력은 개인의 의지가 아니라 환경의 문제다.',pageStart:42,pageEnd:43,thought:'집중이 안 되는 걸 내가 게을러서라고만 생각했는데, 환경 설계 쪽이 더 크다는 대목에서 멈춰 읽었다.'},
-              {id:'en_seed_3',date:'2026-11-25',createdAt:now-2*day,updatedAt:now-2*day,quote:'',pageStart:null,pageEnd:null,thought:'알림을 다 끄고 30분만 읽어 봤는데 생각보다 훨씬 오래 집중됐다.'}],
+     entries:[{id:'en_seed_2',date:'2026-11-20',createdAt:seedTs('2026-11-20'),updatedAt:seedTs('2026-11-20'),quote:'집중력은 개인의 의지가 아니라 환경의 문제다.',pageStart:42,pageEnd:43,thought:'집중이 안 되는 걸 내가 게을러서라고만 생각했는데, 환경 설계 쪽이 더 크다는 대목에서 멈춰 읽었다.'},
+              {id:'en_seed_3',date:'2026-11-25',createdAt:seedTs('2026-11-25'),updatedAt:seedTs('2026-11-25'),quote:'',pageStart:null,pageEnd:null,thought:'알림을 다 끄고 30분만 읽어 봤는데 생각보다 훨씬 오래 집중됐다.'}],
      note:'# 읽는 중 · 3장\n\n> 집중력은 개인의 의지가 아니라 환경의 문제다.\n\n- [ ] 하루 한 번 30분 딥워크\n- [ ] SNS 앱 알림 끄기\n\n집중이 안 되는 게 내가 게을러서라고만 생각했는데, 환경 설계 쪽이 더 크다는 대목에서 멈춰 읽었다.'},
     {id:'bk_3',no:3,title:'아몬드',author:'손원평',publisher:'창비',category:'문학·언어·예술',status:'paused',cover:'',rating:3.5,
-     startDate:'2026-11-05',finishedAt:'',createdAt:now-21*day,updatedAt:now-12*day,
+     startDate:'2026-11-05',finishedAt:'',createdAt:seedTs('2026-11-03'),updatedAt:seedTs('2026-11-05'),
      reason:'문장이 좋다는 얘기를 자주 들어서, 잠깐 내려두고 다시 읽어 보려고.',
      note:'> 괴물이 되지 않으려면, 계속 느껴야 한다.\n\n초반 문체에 적응이 안 돼서 잠시 멈춤. 겨울에 다시 펼쳐 볼 예정.'}
   ]};
@@ -3429,6 +3437,29 @@ function canonState(books,deleted){
   var ds=Object.keys(deleted||{}).sort().map(function(k){ return [k,deleted[k]]; });
   return JSON.stringify({books:bs,deleted:ds});
 }
+/* ---- 초기 예시 책 안전장치 ----
+   seedDB()의 bk_1·bk_2·bk_3은 ‘아직 손대지 않았을 때’만 예시로 봅니다.
+   내용(제목·인용·노트 등)이 예시 그대로면, 원격에 그 책의 기록이나 삭제 이력이 있을 때
+   예시가 절대 이기지 않도록 mergeSync에서 후보에서 빼 버립니다. */
+var seedBookSigs=null;
+function seedBookSig(b){
+  if(!b) return '';
+  return JSON.stringify([String(b.title||''),String(b.author||''),String(b.publisher||''),String(b.category||''),String(b.status||''),String(b.cover||''),clampRating(b.rating),
+    String(b.reason||''),String(b.review||''),String(b.startDate||''),String(b.finishedAt||''),String(b.note||''),String(b.notesDate||''),b.notesNoDate?1:0,
+    bookEntries(b).map(function(e){ return [String(e.date||''),String(e.quote||''),Number(e.pageStart)||0,Number(e.pageEnd)||0,String(e.thought||'')]; })]);
+}
+function seedSigTable(){
+  if(seedBookSigs) return seedBookSigs;
+  var t={};
+  seedDB().books.forEach(function(b){ t[b.id]=seedBookSig(b); });
+  seedBookSigs=t;
+  return t;
+}
+function isPristineSeed(b){
+  if(!b || !SEED_BOOK_IDS[b.id]) return false;
+  var t=seedSigTable();
+  return !!t[b.id] && t[b.id]===seedBookSig(b);
+}
 /* 로컬/원격을 updatedAt·삭제 시각 기준으로 합칩니다. */
 function mergeSync(localBooks,localDeleted,remoteBooks,remoteDeleted){
   var lmap=booksById(localBooks),rmap=booksById(remoteBooks);
@@ -3438,8 +3469,20 @@ function mergeSync(localBooks,localDeleted,remoteBooks,remoteDeleted){
   Object.keys(rmap).forEach(function(id){ ids[id]=1; });
   Object.keys(ldel).forEach(function(id){ ids[id]=1; });
   Object.keys(rdel).forEach(function(id){ ids[id]=1; });
+  /* 예시 책만 있는 상태와 ‘진짜 기록이 있는 상태’를 구분합니다 */
+  function hasRealData(map,delmap){
+    var found=false;
+    Object.keys(map).forEach(function(id){ if(!isPristineSeed(map[id])) found=true; });
+    return found || Object.keys(delmap).length>0;
+  }
+  var localReal=hasRealData(lmap,ldel), remoteReal=hasRealData(rmap,rdel);
   Object.keys(ids).forEach(function(id){
     var lb=lmap[id],rb=rmap[id];
+    var lSeed=isPristineSeed(lb), rSeed=isPristineSeed(rb);
+    /* 손대지 않은 예시 책은 실제 기록·삭제 이력을 이길 수 없음
+       (상대가 같은 예시를 그대로 갖고 있는 경우에만 남겨 둡니다) */
+    if(lSeed && ((rb && !rSeed) || rdel[id] || remoteReal)) lb=null;
+    if(rSeed && ((lb && !lSeed) || ldel[id] || localReal)) rb=null;
     var tomb=Math.max(ldel[id]||0,rdel[id]||0);
     var pick=null;
     if(lb && rb) pick=((Number(rb.updatedAt)||0)>=(Number(lb.updatedAt)||0))?rb:lb;
